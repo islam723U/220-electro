@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>220 Электротовары — всё для электрики в одном месте</title>
 <style>
-:root{--black:#141414;--yellow:#ffd400;--gray:#8a8a8a}
+:root{--black:#141414;--yellow:#ffd400;--gray:#8a8a8a;--red:#c62828}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f2f2f2;color:#1a1a1a;line-height:1.4}
 .topbar{background:var(--black);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -13,6 +13,10 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .logo-text .num{font-size:38px;font-weight:900;color:var(--yellow);letter-spacing:-1px}
 .logo-text .name{font-size:16px;font-weight:800;color:#fff;letter-spacing:1px;margin-top:2px}
 .slogan{color:#d9d9d9;font-size:13px;max-width:260px;text-align:right}
+.cart-btn{background:var(--yellow);border:none;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:15px;position:relative}
+.cart-btn:hover{background:#e6b800}
+.cart-count{background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:12px;padding:1px 7px;margin-left:6px;display:none}
+.cart-count.show{display:inline-block}
 .search-wrap{background:var(--yellow);padding:16px 20px}
 .search-wrap input{display:block;width:100%;max-width:700px;margin:0 auto;padding:13px 18px;border:2px solid var(--black);border-radius:10px;font-size:16px;outline:none}
 .filters{max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -28,7 +32,10 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .card .art{font-size:11px;color:#aaa;margin-bottom:8px}
 .card .price{font-weight:900;font-size:19px;margin-top:auto}
 .card .stock{font-size:12px;margin-top:5px;font-weight:600}
-.stock.ok{color:#2e7d32}.stock.out{color:#c62828}
+.stock.ok{color:#2e7d32}.stock.out{color:var(--red)}
+.add-btn{margin-top:10px;background:var(--yellow);border:2px solid var(--black);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:14px}
+.add-btn:hover{background:#e6b800}
+.add-btn:disabled{opacity:.5;cursor:not-allowed}
 .empty{grid-column:1/-1;text-align:center;color:#888;padding:50px 0}
 .footer-bar{background:var(--black);color:#fff;margin-top:30px;padding:24px 20px}
 .footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
@@ -36,16 +43,60 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .contact-item .icon{font-size:20px}
 .phone{color:var(--yellow);font-weight:900;font-size:20px;text-decoration:none}
 .footer-bottom{text-align:center;padding:14px;background:#0b0b0b;color:#777;font-size:12px}
+
+/* ---- корзина (боковая панель) ---- */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50}
+.drawer-backdrop.open{display:block}
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100%;background:#fff;z-index:60;display:flex;flex-direction:column;transition:right .25s;box-shadow:-4px 0 20px rgba(0,0,0,.2)}
+.drawer.open{right:0}
+.drawer-head{background:var(--black);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:18px}
+.close-btn{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 20px}
+.cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-size:14px;line-height:1.3;margin-bottom:4px;word-break:break-word}
+.cart-item-info .art{font-size:11px;color:#aaa}
+.cart-item-info .price{font-weight:800;margin-top:4px;font-size:15px}
+.cart-item-qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty-btn{width:28px;height:28px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:16px;font-weight:700}
+.qty-val{min-width:26px;text-align:center;font-weight:700}
+.remove-btn{background:none;border:none;color:var(--red);cursor:pointer;font-size:13px;margin-left:6px}
+.drawer-foot{border-top:2px solid #eee;padding:16px 20px;background:#fafafa}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-bottom:12px}
+.checkout-btn{width:100%;background:var(--yellow);border:2px solid var(--black);border-radius:10px;padding:12px;font-weight:800;font-size:16px;cursor:pointer}
+.checkout-btn:hover{background:#e6b800}
+.checkout-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---- модальные окна ---- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:24px;max-height:90vh;overflow-y:auto}
+.modal h2{font-size:20px;margin-bottom:14px}
+.modal label{display:block;font-size:13px;color:#555;margin-bottom:4px}
+.modal input{width:100%;padding:11px 12px;border:2px solid #ccc;border-radius:8px;font-size:15px;margin-bottom:12px;outline:none}
+.modal input:focus{border-color:var(--black)}
+.modal-actions{display:flex;gap:10px;margin-top:6px}
+.btn-primary{flex:1;background:var(--yellow);border:2px solid var(--black);border-radius:8px;padding:11px;font-weight:800;cursor:pointer}
+.btn-primary:hover{background:#e6b800}
+.btn-secondary{flex:1;background:#fff;border:2px solid #ccc;border-radius:8px;padding:11px;font-weight:700;cursor:pointer}
+.order-text{white-space:pre-wrap;font-family:monospace;font-size:12px;background:#f5f5f5;border-radius:8px;padding:12px;margin:10px 0;max-height:240px;overflow:auto}
+.whatsapp-btn{display:inline-block;background:#25D366;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:800;margin-top:8px}
+@media(max-width:480px){.drawer{width:100%}}
 </style>
 </head>
 <body>
+
 <header class="topbar">
   <div class="logo-block"><div class="logo-text"><span class="num">220⚡</span><span class="name">ЭЛЕКТРОТОВАРЫ</span></div></div>
   <div class="slogan">Всё для электрики<br>в одном месте!</div>
+  <button class="cart-btn" id="openCart">🛒 Корзина<span class="cart-count" id="cartCount">0</span></button>
 </header>
+
 <div class="search-wrap"><input id="search" type="search" placeholder="Поиск: кабель, автомат, розетка, лампа..."></div>
 <div class="filters" id="filters"></div>
 <main class="grid" id="grid"></main>
+
 <footer class="footer-bar">
   <div class="footer-inner">
     <div class="contact-item"><span class="icon">📍</span><span>г. Нарткала, ул. Эркенова 20Б</span></div>
@@ -54,7 +105,53 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
   </div>
 </footer>
 <div class="footer-bottom">«220 Электротовары» — надёжное решение для ваших проектов! · © 2025</div>
+
+<!-- ===== Корзина ===== -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Корзина</h2>
+    <button class="close-btn" id="closeCart">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+
+<!-- ===== Регистрация ===== -->
+<div class="modal-backdrop" id="regBackdrop">
+  <div class="modal">
+    <h2>Оформление заказа</h2>
+    <label>ФИО *</label>
+    <input id="regFio" type="text" placeholder="Иванов Иван Иванович">
+    <label>Номер телефона *</label>
+    <input id="regPhone" type="tel" placeholder="+7 900 000-00-00">
+    <div class="modal-actions">
+      <button class="btn-secondary" id="regCancel">Отмена</button>
+      <button class="btn-primary" id="regSubmit">Продолжить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Готовый заказ ===== -->
+<div class="modal-backdrop" id="orderBackdrop">
+  <div class="modal">
+    <h2>Заказ сформирован</h2>
+    <div id="orderSummary"></div>
+    <div class="order-text" id="orderText"></div>
+    <a class="whatsapp-btn" id="whatsappBtn" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn-secondary" id="orderClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
 <script>
+/* ============================================================
+   ТОВАРЫ — массив тот же, что в прошлом файле (589 позиций)
+   ============================================================ */
 const products = [
   {"id":1,"name":"GP Элемент питания LR20-2бл G-TECH GP 13AA21-2CRSBC2","category":"Батарейки и элементы питания","price":190,"stock":20,"article":"01225","image":""},
   {"id":2,"name":"GP Элемент питания LR3 Ultra Plus Alkaline G-TECH 24AUPA21-2CRSBNN4","category":"Батарейки и элементы питания","price":70,"stock":40,"article":"21724","image":""},
@@ -647,33 +744,279 @@ const products = [
   {"id":589,"name":"Шуруповерт аккум. NUMBER ONE CDI 20/2.6-IN-BR №1","category":"Электроинструмент","price":4290,"stock":5,"article":"CDI 20/2.6-IN-BR №1","image":""}
 ];
 
-let currentCategory="Все", query="";
-const categories=["Все",...new Set(products.map(p=>p.category))];
-const filtersEl=document.getElementById("filters"),gridEl=document.getElementById("grid"),searchEl=document.getElementById("search");
+/* ============================================================
+   ХРАНИЛИЩЕ
+   ============================================================ */
+const CART_KEY = '220_cart_v1';
+const USER_KEY = '220_user_v1';
+
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');  // {id: qty}
+let user = JSON.parse(localStorage.getItem(USER_KEY) || 'null'); // {fio, phone}
+
+function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+function saveUser(){ localStorage.setItem(USER_KEY, JSON.stringify(user)); }
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function fmtPrice(n){ return Number(n).toLocaleString('ru-RU') + ' ₽'; }
+function productById(id){ return products.find(p => p.id === id); }
+
+/* ============================================================
+   КАТАЛОГ
+   ============================================================ */
+let currentCategory = "Все";
+let query = "";
+const categories = ["Все", ...new Set(products.map(p => p.category))];
+
+const filtersEl = document.getElementById("filters");
+const gridEl = document.getElementById("grid");
+const searchEl = document.getElementById("search");
 
 function renderFilters(){
-  filtersEl.innerHTML=categories.map(cat=>`<button class="${cat===currentCategory?"active":""}" data-cat="${cat}">${cat}</button>`).join("");
-  filtersEl.querySelectorAll("button").forEach(btn=>{btn.onclick=()=>{currentCategory=btn.dataset.cat;renderFilters();renderGrid();};});
+  filtersEl.innerHTML = categories.map(cat =>
+    `<button class="${cat === currentCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+  ).join("");
+  filtersEl.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => { currentCategory = btn.dataset.cat; renderFilters(); renderGrid(); };
+  });
+}
+
+function getImage(p){
+  const art = (p.article || '').replace(/[\/\\:*?"<>|]/g, '_');
+  if (p.image) return p.image;
+  if (art) return 'images/' + encodeURIComponent(art) + '.jpg';
+  return '';
 }
 
 function renderGrid(){
-  const filtered=products.filter(p=>(currentCategory==="Все"||p.category===currentCategory)&&p.name.toLowerCase().includes(query.toLowerCase()));
-  if(!filtered.length){gridEl.innerHTML=`<p class="empty">Ничего не найдено.</p>`;return;}
-  gridEl.innerHTML=filtered.map(p=>`
+  const filtered = products.filter(p =>
+    (currentCategory === "Все" || p.category === currentCategory) &&
+    p.name.toLowerCase().includes(query.toLowerCase())
+  );
+  if (!filtered.length){ gridEl.innerHTML = `<p class="empty">Ничего не найдено.</p>`; return; }
+
+  gridEl.innerHTML = filtered.map(p => {
+    const inCart = cart[p.id] || 0;
+    const img = getImage(p);
+    const out = p.stock === 0;
+    return `
     <div class="card">
-      <img src="${p.image||"https://via.placeholder.com/400x300?text=220"}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=220'">
+      <img src="${img || 'https://via.placeholder.com/400x300?text=220'}" alt="${escapeHtml(p.name)}" loading="lazy"
+           onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300?text=220'">
       <div class="card-body">
-        <h3>${p.name}</h3>
-        <div class="cat">${p.category}</div>
-        ${p.article?`<div class="art">Арт. ${p.article}</div>`:""}
-        <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
-        <div class="stock ${p.stock===0?"out":"ok"}">${p.stock>0?"В наличии: "+p.stock+" шт.":"Нет в наличии"}</div>
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="cat">${escapeHtml(p.category)}</div>
+        ${p.article ? `<div class="art">Арт. ${escapeHtml(p.article)}</div>` : ''}
+        <div class="price">${fmtPrice(p.price)}</div>
+        <div class="stock ${out ? 'out' : 'ok'}">${out ? 'Нет в наличии' : 'В наличии: ' + p.stock + ' шт.'}</div>
+        <button class="add-btn" data-id="${p.id}" ${out ? 'disabled' : ''}>
+          ${inCart > 0 ? '✓ В корзине (' + inCart + ')' : (out ? 'Нет в наличии' : 'В корзину')}
+        </button>
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
+
+  gridEl.querySelectorAll('.add-btn').forEach(btn => {
+    btn.onclick = () => addToCart(Number(btn.dataset.id));
+  });
 }
 
-searchEl.oninput=e=>{query=e.target.value;renderGrid();};
-renderFilters();renderGrid();
+/* ============================================================
+   КОРЗИНА
+   ============================================================ */
+const drawer = document.getElementById('drawer');
+const drawerBackdrop = document.getElementById('drawerBackdrop');
+const cartBody = document.getElementById('cartBody');
+const cartTotalEl = document.getElementById('cartTotal');
+const cartCountEl = document.getElementById('cartCount');
+const checkoutBtn = document.getElementById('checkoutBtn');
+
+function openDrawer(){ drawer.classList.add('open'); drawerBackdrop.classList.add('open'); renderCart(); }
+function closeDrawer(){ drawer.classList.remove('open'); drawerBackdrop.classList.remove('open'); }
+
+function addToCart(id){
+  const p = productById(id);
+  if (!p || p.stock === 0) return;
+  const cur = cart[id] || 0;
+  if (cur >= p.stock) return;
+  cart[id] = cur + 1;
+  saveCart();
+  updateCartCount();
+  renderGrid();
+  openDrawer();
+}
+
+function changeQty(id, delta){
+  const p = productById(id);
+  if (!p) return;
+  const cur = cart[id] || 0;
+  let nxt = cur + delta;
+  if (nxt <= 0) delete cart[id];
+  else if (nxt > p.stock) nxt = p.stock;
+  else cart[id] = nxt;
+  if (nxt <= 0) delete cart[id];
+  saveCart();
+  updateCartCount();
+  renderCart();
+  renderGrid();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  saveCart();
+  updateCartCount();
+  renderCart();
+  renderGrid();
+}
+
+function cartEntries(){
+  return Object.entries(cart).map(([id, qty]) => ({ p: productById(Number(id)), qty }))
+    .filter(x => x.p);
+}
+
+function cartTotal(){
+  return cartEntries().reduce((s, x) => s + x.p.price * x.qty, 0);
+}
+
+function updateCartCount(){
+  const total = Object.values(cart).reduce((s, n) => s + n, 0);
+  cartCountEl.textContent = total;
+  cartCountEl.classList.toggle('show', total > 0);
+}
+
+function renderCart(){
+  const entries = cartEntries();
+  if (!entries.length){
+    cartBody.innerHTML = `<p class="empty" style="padding:30px 0">Корзина пуста</p>`;
+    cartTotalEl.textContent = '0 ₽';
+    checkoutBtn.disabled = true;
+    return;
+  }
+  cartBody.innerHTML = entries.map(({p, qty}) => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h4>${escapeHtml(p.name)}</h4>
+        ${p.article ? `<div class="art">Арт. ${escapeHtml(p.article)}</div>` : ''}
+        <div class="price">${fmtPrice(p.price)} × ${qty} = ${fmtPrice(p.price * qty)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" data-id="${p.id}" data-d="-1">−</button>
+          <span class="qty-val">${qty}</span>
+          <button class="qty-btn" data-id="${p.id}" data-d="1">+</button>
+          <button class="remove-btn" data-rm="${p.id}">удалить</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  cartTotalEl.textContent = fmtPrice(cartTotal());
+  checkoutBtn.disabled = false;
+
+  cartBody.querySelectorAll('.qty-btn').forEach(b => {
+    b.onclick = () => changeQty(Number(b.dataset.id), Number(b.dataset.d));
+  });
+  cartBody.querySelectorAll('.remove-btn').forEach(b => {
+    b.onclick = () => removeFromCart(Number(b.dataset.rm));
+  });
+}
+
+/* ============================================================
+   РЕГИСТРАЦИЯ
+   ============================================================ */
+const regBackdrop = document.getElementById('regBackdrop');
+const regFio = document.getElementById('regFio');
+const regPhone = document.getElementById('regPhone');
+
+function openReg(){
+  if (user){ regFio.value = user.fio || ''; regPhone.value = user.phone || ''; }
+  regBackdrop.classList.add('open');
+}
+function closeReg(){ regBackdrop.classList.remove('open'); }
+
+document.getElementById('regCancel').onclick = closeReg;
+document.getElementById('regSubmit').onclick = () => {
+  const fio = regFio.value.trim();
+  const phone = regPhone.value.trim();
+  if (!fio || !phone){
+    alert('Заполните ФИО и номер телефона');
+    return;
+  }
+  user = { fio, phone };
+  saveUser();
+  closeReg();
+  buildOrder();
+};
+
+/* ============================================================
+   ОФОРМЛЕНИЕ ЗАКАЗА
+   ============================================================ */
+const orderBackdrop = document.getElementById('orderBackdrop');
+const orderTextEl = document.getElementById('orderText');
+const orderSummaryEl = document.getElementById('orderSummary');
+const whatsappBtn = document.getElementById('whatsappBtn');
+
+function buildOrder(){
+  const entries = cartEntries();
+  if (!entries.length) return;
+
+  const lines = [];
+  lines.push(`Здравствуйте! Заказ от ${user.fio}, тел. ${user.phone}:`);
+  lines.push('');
+  entries.forEach(({p, qty}, i) => {
+    lines.push(`${i+1}. ${p.name}${p.article ? ' (арт. ' + p.article + ')' : ''} — ${qty} шт. × ${fmtPrice(p.price)} = ${fmtPrice(p.price * qty)}`);
+  });
+  lines.push('');
+  lines.push(`ИТОГО: ${fmtPrice(cartTotal())}`);
+  lines.push('');
+  lines.push('Самовывоз: г. Нарткала, ул. Эркенова 20Б');
+
+  const text = lines.join('\n');
+  orderTextEl.textContent = text;
+  orderSummaryEl.innerHTML = `<p style="font-size:14px;color:#555;margin-bottom:6px">Покупатель: <b>${escapeHtml(user.fio)}</b>, ${escapeHtml(user.phone)}</p>`;
+
+  // WhatsApp ссылка
+  const waPhone = '79280777299';
+  whatsappBtn.href = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(text);
+
+  orderBackdrop.classList.add('open');
+}
+
+document.getElementById('orderClose').onclick = () => {
+  orderBackdrop.classList.remove('open');
+  cart = {};
+  saveCart();
+  updateCartCount();
+  renderCart();
+  renderGrid();
+};
+
+/* ============================================================
+   СОБЫТИЯ
+   ============================================================ */
+document.getElementById('openCart').onclick = openDrawer;
+document.getElementById('closeCart').onclick = closeDrawer;
+drawerBackdrop.onclick = closeDrawer;
+
+checkoutBtn.onclick = () => {
+  if (!cartEntries().length) return;
+  closeDrawer();
+  if (user && user.fio && user.phone){
+    buildOrder();
+  } else {
+    openReg();
+  }
+};
+
+searchEl.oninput = e => { query = e.target.value; renderGrid(); };
+
+/* ============================================================
+   СТАРТ
+   ============================================================ */
+renderFilters();
+renderGrid();
+updateCartCount();
 </script>
 </body>
 </html>
