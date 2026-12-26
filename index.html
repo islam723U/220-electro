@@ -5,326 +5,675 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>220 Электротовары — всё для электрики в одном месте</title>
 <style>
-  :root {
-    --black: #141414;
-    --dark: #1e1e1e;
-    --yellow: #ffd400;
-    --yellow-dark: #e6b800;
-    --white: #ffffff;
-    --gray: #8a8a8a;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #f2f2f2;
-    color: #1a1a1a;
-    line-height: 1.4;
-  }
-
-  /* ---------- ШАПКА ---------- */
-  .topbar {
-    background: var(--black);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .logo-block {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .logo-img {
-    height: 64px;
-    width: auto;
-    border-radius: 8px;
-  }
-
-  /* Логотип текстом, если картинки нет */
-  .logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-  }
-  .logo-text .num {
-    font-size: 38px;
-    font-weight: 900;
-    color: var(--yellow);
-    letter-spacing: -1px;
-  }
-  .logo-text .name {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--white);
-    letter-spacing: 1px;
-    margin-top: 2px;
-  }
-
-  .slogan {
-    color: #d9d9d9;
-    font-size: 13px;
-    max-width: 260px;
-    text-align: right;
-  }
-
-  /* ---------- ПОИСК ---------- */
-  .search-wrap {
-    background: var(--yellow);
-    padding: 16px 20px;
-  }
-
-  .search-wrap input {
-    display: block;
-    width: 100%;
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 13px 18px;
-    border: 2px solid var(--black);
-    border-radius: 10px;
-    font-size: 16px;
-    outline: none;
-  }
-  .search-wrap input:focus { border-color: #000; box-shadow: 0 0 0 3px rgba(0,0,0,.15); }
-
-  /* ---------- КАТЕГОРИИ ---------- */
-  .filters {
-    max-width: 1100px;
-    margin: 18px auto 0;
-    padding: 0 16px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .filters button {
-    padding: 9px 18px;
-    border: 2px solid var(--black);
-    background: #fff;
-    border-radius: 24px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: .15s;
-  }
-
-  .filters button:hover { background: #fff8cc; }
-
-  .filters button.active {
-    background: var(--yellow);
-    border-color: var(--yellow);
-    color: var(--black);
-  }
-
-  /* ---------- СЕТКА ТОВАРОВ ---------- */
-  .grid {
-    max-width: 1100px;
-    margin: 22px auto;
-    padding: 0 16px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 16px;
-  }
-
-  .card {
-    background: #fff;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,.07);
-    display: flex;
-    flex-direction: column;
-    transition: transform .15s, box-shadow .15s;
-    border-top: 4px solid var(--yellow);
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(0,0,0,.12);
-  }
-
-  .card img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    background: #ececec;
-  }
-
-  .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
-
-  .card h3 { font-size: 15px; line-height: 1.3; margin-bottom: 6px; }
-
-  .card .cat { font-size: 12px; color: var(--gray); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .4px; }
-
-  .card .price { font-weight: 900; color: var(--black); font-size: 20px; margin-top: auto; }
-
-  .card .stock { font-size: 12px; margin-top: 5px; font-weight: 600; }
-  .stock.ok { color: #2e7d32; }
-  .stock.out { color: #c62828; }
-
-  .empty { grid-column: 1/-1; text-align: center; color: #888; padding: 50px 0; font-size: 16px; }
-
-  /* ---------- ПОДВАЛ / КОНТАКТЫ ---------- */
-  .footer-bar {
-    background: var(--black);
-    color: #fff;
-    margin-top: 30px;
-    padding: 24px 20px;
-  }
-
-  .footer-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .contact-item { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-  .contact-item .icon { font-size: 20px; }
-
-  .phone {
-    color: var(--yellow);
-    font-weight: 900;
-    font-size: 20px;
-    text-decoration: none;
-  }
-
-  .footer-bottom {
-    text-align: center;
-    padding: 14px;
-    background: #0b0b0b;
-    color: #777;
-    font-size: 12px;
-  }
+:root{--black:#141414;--yellow:#ffd400;--gray:#8a8a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f2f2f2;color:#1a1a1a;line-height:1.4}
+.topbar{background:var(--black);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-text .num{font-size:38px;font-weight:900;color:var(--yellow);letter-spacing:-1px}
+.logo-text .name{font-size:16px;font-weight:800;color:#fff;letter-spacing:1px;margin-top:2px}
+.slogan{color:#d9d9d9;font-size:13px;max-width:260px;text-align:right}
+.search-wrap{background:var(--yellow);padding:16px 20px}
+.search-wrap input{display:block;width:100%;max-width:700px;margin:0 auto;padding:13px 18px;border:2px solid var(--black);border-radius:10px;font-size:16px;outline:none}
+.filters{max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.filters button{padding:9px 18px;border:2px solid var(--black);background:#fff;border-radius:24px;cursor:pointer;font-size:14px;font-weight:600}
+.filters button.active{background:var(--yellow);border-color:var(--yellow)}
+.grid{max-width:1100px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.07);display:flex;flex-direction:column;border-top:4px solid var(--yellow);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:170px;object-fit:cover;background:#ececec}
+.card-body{padding:14px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:14px;line-height:1.3;margin-bottom:6px}
+.card .cat{font-size:11px;color:var(--gray);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
+.card .art{font-size:11px;color:#aaa;margin-bottom:8px}
+.card .price{font-weight:900;font-size:19px;margin-top:auto}
+.card .stock{font-size:12px;margin-top:5px;font-weight:600}
+.stock.ok{color:#2e7d32}.stock.out{color:#c62828}
+.empty{grid-column:1/-1;text-align:center;color:#888;padding:50px 0}
+.footer-bar{background:var(--black);color:#fff;margin-top:30px;padding:24px 20px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.contact-item{display:flex;align-items:center;gap:10px;font-size:15px}
+.contact-item .icon{font-size:20px}
+.phone{color:var(--yellow);font-weight:900;font-size:20px;text-decoration:none}
+.footer-bottom{text-align:center;padding:14px;background:#0b0b0b;color:#777;font-size:12px}
 </style>
 </head>
 <body>
-
-<!-- ================= ШАПКА ================= -->
 <header class="topbar">
-  <div class="logo-block">
-    <!-- Если есть картинка логотипа — раскомментируйте строку ниже и удалите logo-text -->
-    <!-- <img src="logo.png" alt="220 Электротовары" class="logo-img"> -->
-
-    <div class="logo-text">
-      <span class="num">220⚡</span>
-      <span class="name">ЭЛЕКТРОТОВАРЫ</span>
-    </div>
-  </div>
-
+  <div class="logo-block"><div class="logo-text"><span class="num">220⚡</span><span class="name">ЭЛЕКТРОТОВАРЫ</span></div></div>
   <div class="slogan">Всё для электрики<br>в одном месте!</div>
 </header>
-
-<!-- ================= ПОИСК ================= -->
-<div class="search-wrap">
-  <input id="search" type="search" placeholder="Поиск: кабель, автомат, розетка, лампа...">
-</div>
-
-<!-- ================= КАТЕГОРИИ ================= -->
+<div class="search-wrap"><input id="search" type="search" placeholder="Поиск: кабель, автомат, розетка, лампа..."></div>
 <div class="filters" id="filters"></div>
-
-<!-- ================= ТОВАРЫ ================= -->
 <main class="grid" id="grid"></main>
-
-<!-- ================= КОНТАКТЫ ================= -->
 <footer class="footer-bar">
   <div class="footer-inner">
-    <div class="contact-item">
-      <span class="icon">📍</span>
-      <span>г. Нарткала, ул. Эркенова 20Б</span>
-    </div>
-    <div class="contact-item">
-      <span class="icon">📞</span>
-      <a class="phone" href="tel:+79280777299">+7 928 077-72-99</a>
-    </div>
-    <div class="contact-item">
-      <span class="icon">✅</span>
-      <span>Гарантия качества · Лучшие цены</span>
-    </div>
+    <div class="contact-item"><span class="icon">📍</span><span>г. Нарткала, ул. Эркенова 20Б</span></div>
+    <div class="contact-item"><span class="icon">📞</span><a class="phone" href="tel:+79280777299">+7 928 077-72-99</a></div>
+    <div class="contact-item"><span class="icon">✅</span><span>Гарантия качества · Лучшие цены</span></div>
   </div>
 </footer>
-<div class="footer-bottom">
-  «220 Электротовары» — надёжное решение для ваших проектов! · © 2025
-</div>
-
+<div class="footer-bottom">«220 Электротовары» — надёжное решение для ваших проектов! · © 2025</div>
 <script>
-/* ============================================================
-   ТОВАРЫ — ЗАМЕНИТЕ НА СВОИ
-   image: "images/фото.jpg" или ссылка https://...
-   stock: остаток в шт. (0 = нет в наличии)
-   ============================================================ */
 const products = [
-  { id: 1,  name: "Кабель ВВГнг 3×2.5, 100 м",       category: "Кабели и провода",          price: 4500,  stock: 12, image: "https://picsum.photos/seed/el1/400/300" },
-  { id: 2,  name: "Провод ПВС 3×1.5, 50 м",           category: "Кабели и провода",          price: 1800,  stock: 30, image: "https://picsum.photos/seed/el2/400/300" },
-  { id: 3,  name: "Автоматический выключатель 16А",   category: "Автоматические выключатели", price: 450,   stock: 40, image: "https://picsum.photos/seed/el3/400/300" },
-  { id: 4,  name: "УЗО 40А 30мА",                     category: "Автоматические выключатели", price: 2200,  stock: 8,  image: "https://picsum.photos/seed/el4/400/300" },
-  { id: 5,  name: "Розетка двойная с заземлением",    category: "Розетки и выключатели",      price: 320,   stock: 85, image: "https://picsum.photos/seed/el5/400/300" },
-  { id: 6,  name: "Выключатель одноклавишный",        category: "Розетки и выключатели",      price: 210,   stock: 60, image: "https://picsum.photos/seed/el6/400/300" },
-  { id: 7,  name: "Лампа LED E27 9Вт",                category: "Лампочки и светильники",     price: 120,   stock: 200,image: "https://picsum.photos/seed/el7/400/300" },
-  { id: 8,  name: "Светильник LED 18Вт",              category: "Лампочки и светильники",     price: 850,   stock: 25, image: "https://picsum.photos/seed/el8/400/300" },
-  { id: 9,  name: "Монтажный пистолет для кабеля",    category: "Инструменты",                price: 3200,  stock: 5,  image: "https://picsum.photos/seed/el9/400/300" },
-  { id: 10, name: "Щит распределительный 12 модулей", category: "Щиты и аксессуары",          price: 1900,  stock: 15, image: "https://picsum.photos/seed/el10/400/300" }
+  {"id":1,"name":"GP Элемент питания LR20-2бл G-TECH GP 13AA21-2CRSBC2","category":"Батарейки и элементы питания","price":190,"stock":20,"article":"01225","image":""},
+  {"id":2,"name":"GP Элемент питания LR3 Ultra Plus Alkaline G-TECH 24AUPA21-2CRSBNN4","category":"Батарейки и элементы питания","price":70,"stock":40,"article":"21724","image":""},
+  {"id":3,"name":"GP Элемент питания LR6 Ultra Plus Alkaline G-TECH 15AUPA21-2CRSB4 (4бл)","category":"Батарейки и элементы питания","price":70,"stock":40,"article":"01197","image":""},
+  {"id":4,"name":"Автоматический карандаш желтый","category":"Инструменты","price":160,"stock":10,"article":"АКЖ","image":""},
+  {"id":5,"name":"Автоматический карандаш красный","category":"Инструменты","price":160,"stock":10,"article":"АКК","image":""},
+  {"id":6,"name":"Адаптер для АГШК алюминиевый (100 мм; М14; Velcro) Diam 640075","category":"Оснастка и расходники","price":700,"stock":5,"article":"640075","image":""},
+  {"id":7,"name":"Аккумуляторный перфоратор TOUA DBLH180 DBLH180-1","category":"Электроинструмент","price":16800,"stock":2,"article":"DBLH180-1","image":""},
+  {"id":8,"name":"Аккумуляторный ударный гайковёрт TEH LW420N-1B","category":"Электроинструмент","price":14990,"stock":1,"article":"LW420N-1B","image":""},
+  {"id":9,"name":"Аккумуляторный шуруповерт TOUA 12 v DBLD120","category":"Электроинструмент","price":7400,"stock":2,"article":"DBLD120","image":""},
+  {"id":10,"name":"Алмазный гибкий шлифовальный круг (АГШК) DLT №51, #100, Ø50мм, для гравера, арт.2131","category":"Оснастка и расходники","price":310,"stock":5,"article":"2131","image":""},
+  {"id":11,"name":"Алмазный гибкий шлифовальный круг (АГШК) DLT №51, #200, Ø50мм, для гравера, арт.2132","category":"Оснастка и расходники","price":310,"stock":5,"article":"2132","image":""},
+  {"id":12,"name":"Алмазный гибкий шлифовальный круг (АГШК) DLT №51, #400, Ø50мм, для гравера, арт.2133","category":"Оснастка и расходники","price":310,"stock":5,"article":"2133","image":""},
+  {"id":13,"name":"Алмазный гибкий шлифовальный круг (АГШК) DLT №51, #50, Ø50мм, для гравера, арт.2130","category":"Оснастка и расходники","price":310,"stock":5,"article":"2130","image":""},
+  {"id":14,"name":"Алмазный диск DLT №9 (КОРОЛЬ ДИСКОВ), 115х1,3мм, арт.1897","category":"Оснастка и расходники","price":740,"stock":10,"article":"1897","image":""},
+  {"id":15,"name":"Алмазный диск DLT №9 (КОРОЛЬ ДИСКОВ), 125х1,3мм, арт.1482","category":"Оснастка и расходники","price":850,"stock":10,"article":"1482","image":""},
+  {"id":16,"name":"Алмазный диск для заусовки плитки под 45°, DLT №2, 125мм, арт.0940","category":"Оснастка и расходники","price":1610,"stock":5,"article":"0940","image":""},
+  {"id":17,"name":"Алмазный диск для заусовки плитки под 45°, DLT №3, 125мм, арт.1631","category":"Оснастка и расходники","price":1610,"stock":5,"article":"1631","image":""},
+  {"id":18,"name":"Алюминиевый угольник Matrix 400 мм литой 32474","category":"Измерительный инструмент","price":400,"stock":2,"article":"32474","image":""},
+  {"id":19,"name":"Антиударный магнитный уровень Sturm 3 глазка 1000мм 2015-05-1000","category":"Измерительный инструмент","price":1140,"stock":2,"article":"2015-05-1000","image":""},
+  {"id":20,"name":"Антиударный магнитный уровень Sturm зеркало, 3 глазка, 600 мм 2015-05-600","category":"Измерительный инструмент","price":840,"stock":2,"article":"2015-05-600","image":""},
+  {"id":21,"name":"Антиударный магнитный уровень Sturm зеркало, 3 глазка, 800 мм 2015-05-800","category":"Измерительный инструмент","price":970,"stock":2,"article":"2015-05-800","image":""},
+  {"id":22,"name":"Антиударный магнитный уровень Sturm, 3 глазка, 400 мм 2015-05-400","category":"Измерительный инструмент","price":670,"stock":2,"article":"2015-05-400","image":""},
+  {"id":23,"name":"Баллон на 1000 гвоздей TOUA 165A зеленый, стандарт toua-fcgs","category":"Крепёж и расходники","price":350,"stock":19,"article":"toua-fcgs","image":""},
+  {"id":24,"name":"Батарейка Duracell EXTRA LIFE оригинал AA LR6/4BL BL4 (1шт) (4/48)","category":"Батарейки и элементы питания","price":35,"stock":48,"article":"LR6/4BL BL4","image":""},
+  {"id":25,"name":"Батарейка Duracell EXTRA LIFE оригинал AAA LR3/4BL BL4","category":"Батарейки и элементы питания","price":35,"stock":40,"article":"LR3/4BL","image":""},
+  {"id":26,"name":"Батарейка Duracell EXTRA LIFE оригинал D LR20/2BL BL2 (1шт) (2/20)","category":"Батарейки и элементы питания","price":220,"stock":20,"article":"LR20/2BL","image":""},
+  {"id":27,"name":"Батарейка Duracell SIMPLY LR03/286 BL20 (1шт)","category":"Батарейки и элементы питания","price":30,"stock":20,"article":"LR03/286 BL20","image":""},
+  {"id":28,"name":"Батарейка Duracell SIMPLY LR6/316 BL20 (1шт)","category":"Батарейки и элементы питания","price":30,"stock":20,"article":"LR6/316 BL20","image":""},
+  {"id":29,"name":"Батарейки Philips LR03P4B/51 ААА алкалиновые 1,5v 4 шт. LR03-4BL Power (4/48/144/27648)","category":"Батарейки и элементы питания","price":50,"stock":44,"article":"Б0062736","image":""},
+  {"id":30,"name":"Батарейки Philips LR20P2B/51 \"D\" алкалиновые 2 шт. LR20-2BL Power (2/24/48/3360)","category":"Батарейки и элементы питания","price":170,"stock":22,"article":"Б0062732","image":""},
+  {"id":31,"name":"Батарейки Philips LR6P4B/51 АА алкалиновые 1,5v 4 шт. LR6-4BL Power (4/48/144/18432)","category":"Батарейки и элементы питания","price":50,"stock":48,"article":"Б0062746","image":""},
+  {"id":32,"name":"Бита Milwaukee SHOCKWAVE PH2х50мм штучно 4932430855","category":"Оснастка и расходники","price":120,"stock":100,"article":"4932430855","image":""},
+  {"id":33,"name":"Бита для шуруповерта PH2*150 Сталь S2 Torsion PE Bag Mr. Logo B150P2T","category":"Оснастка и расходники","price":130,"stock":100,"article":"B150P2T","image":""},
+  {"id":34,"name":"Бита для шуруповерта PZ2*50 Сталь S2 Torsion PE Bag Mr. Logo B050PZ2T","category":"Оснастка и расходники","price":50,"stock":100,"article":"B050PZ2T","image":""},
+  {"id":35,"name":"Бита для шуруповерта TORX30*50 Сталь S2 Torsion PE Bag Mr. Logo B050T30T","category":"Оснастка и расходники","price":50,"stock":100,"article":"B050T30T","image":""},
+  {"id":36,"name":"Бита для шуруповерта магнитная торсионная PH2, 90 мм, S2, Mr.Logo A090P2T-10","category":"Оснастка и расходники","price":90,"stock":100,"article":"A090P2T-10","image":""},
+  {"id":37,"name":"Бита для шуруповерта магнитная торсионная PZ2x150мм, S2, Mr.Logo B150PZ2T","category":"Оснастка и расходники","price":130,"stock":100,"article":"B150PZ2T","image":""},
+  {"id":38,"name":"Бита с торцевой головкой с магнитом 10x45 мм Mr.Logo RY4510-10","category":"Оснастка и расходники","price":150,"stock":50,"article":"RY4510-10","image":""},
+  {"id":39,"name":"Бита с торцевой головкой с магнитом 12x45 мм Mr.Logo RY4512-10","category":"Оснастка и расходники","price":160,"stock":50,"article":"RY4512-10","image":""},
+  {"id":40,"name":"Бита с торцевой головкой с магнитом 13x45 мм Mr.Logo RY4513-10","category":"Оснастка и расходники","price":180,"stock":50,"article":"RY4513-10","image":""},
+  {"id":41,"name":"Бита с торцевой головкой с магнитом 6x45 мм, Mr.Logo RY456-10","category":"Оснастка и расходники","price":130,"stock":50,"article":"RY456-10","image":""},
+  {"id":42,"name":"Бита с торцевой головкой с магнитом 8x45 мм Mr.Logo RY458-10","category":"Оснастка и расходники","price":145,"stock":50,"article":"RY458-10","image":""},
+  {"id":43,"name":"Биты для автоматических выключателей PZ2/SL2x50 мм, сталь S2 Mr.Logo C065PZFL1/2-10","category":"Оснастка и расходники","price":80,"stock":50,"article":"C065PZFL1/2-10","image":""},
+  {"id":44,"name":"Бокорезы Вихрь 160мм 73/6/3/1","category":"Ручной инструмент","price":230,"stock":6,"article":"73/6/3/1","image":""},
+  {"id":45,"name":"Бокорезы ЗУБР ПРОФЕССИОНАЛ Бульдог 160мм 2201-5-16_z02","category":"Ручной инструмент","price":700,"stock":5,"article":"2201-5-16_z02","image":""},
+  {"id":46,"name":"Бокорезы мини ЗУБР ПРОФЕССИОНАЛ 125мм 22172","category":"Ручной инструмент","price":270,"stock":5,"article":"22172","image":""},
+  {"id":47,"name":"Бур Quadro (10x160 мм; SDS+) RENNBOHR 511016","category":"Оснастка и расходники","price":230,"stock":15,"article":"511016","image":""},
+  {"id":48,"name":"Бур Quadro (10x210 мм; SDS+) RENNBOHR 511021","category":"Оснастка и расходники","price":250,"stock":10,"article":"511021","image":""},
+  {"id":49,"name":"Бур Quadro (10x460 мм; SDS+) RENNBOHR 511046","category":"Оснастка и расходники","price":380,"stock":10,"article":"511046","image":""},
+  {"id":50,"name":"Бур Quadro (12x210 мм; SDS+) RENNBOHR 511221","category":"Оснастка и расходники","price":340,"stock":15,"article":"511221","image":""},
+  {"id":51,"name":"Бур Quadro (14x210 мм; SDS+) RENNBOHR 511421","category":"Оснастка и расходники","price":470,"stock":10,"article":"511421","image":""},
+  {"id":52,"name":"Бур Quadro (16x460 мм; SDS+) RENNBOHR 511646","category":"Оснастка и расходники","price":750,"stock":5,"article":"511646","image":""},
+  {"id":53,"name":"Бур Quadro (20x310 мм; SDS+) RENNBOHR 512031","category":"Оснастка и расходники","price":710,"stock":5,"article":"512031","image":""},
+  {"id":54,"name":"Бур Quadro (6x110 мм; SDS+) RENNBOHR 510611","category":"Оснастка и расходники","price":120,"stock":30,"article":"510611","image":""},
+  {"id":55,"name":"Бур Quadro (6x160 мм; SDS+) RENNBOHR 510616","category":"Оснастка и расходники","price":150,"stock":20,"article":"510616","image":""},
+  {"id":56,"name":"Бур Quadro (8x160 мм; SDS+) RENNBOHR 510816","category":"Оснастка и расходники","price":160,"stock":20,"article":"510816","image":""},
+  {"id":57,"name":"Валик Акор 100 D6мм Стандарт Поролон 20535610","category":"Малярные инструменты","price":110,"stock":5,"article":"20535610","image":""},
+  {"id":58,"name":"Валик для водных красок АКОР ролик-макси 180 мм, полиамид 12 мм, кронштейн 8 мм, Мастер 771 48 818","category":"Малярные инструменты","price":300,"stock":5,"article":"771 48 818","image":""},
+  {"id":59,"name":"Валик для водных красок АКОР ролик-макси 250 мм, полиамид 12 мм, кронштейн 8 мм, Мастер 771 48 824","category":"Малярные инструменты","price":380,"stock":5,"article":"771 48 824","image":""},
+  {"id":60,"name":"Валик для лаков АКОР ролик-макси 180 мм, велюр 7 мм, кронштейн 8 мм, Мастер 724 48 818","category":"Малярные инструменты","price":260,"stock":5,"article":"724 48 818","image":""},
+  {"id":61,"name":"Валик для лаков АКОР ролик-макси 250 мм, велюр 7 мм, кронштейн 8 мм, Мастер 724 48 824","category":"Малярные инструменты","price":320,"stock":5,"article":"724 48 824","image":""},
+  {"id":62,"name":"Валик для лаков АКОР ролик-мини 110 мм, велюр и шерсть 4 мм, кронштейн 6 мм, Мастер 501 30 110","category":"Малярные инструменты","price":110,"stock":10,"article":"501 30 110","image":""},
+  {"id":63,"name":"Валик для лаков АКОР ролик-мини 150 мм, велюр и шерсть 4 мм, кронштейн 6 мм, Мастер 501 30 150","category":"Малярные инструменты","price":125,"stock":4,"article":"501 30 150","image":""},
+  {"id":64,"name":"Валик для лаков АКОР ролик-мини 60 мм, велюр и шерсть 4 мм, кронштейн 6 мм, Мастер 501 30 060","category":"Малярные инструменты","price":85,"stock":10,"article":"501 30 060","image":""},
+  {"id":65,"name":"Валик для фасадов АКОР ролик-макси 180 мм, полиакрил 18 мм, кронштейн 8 мм, Мастер 753 48 818","category":"Малярные инструменты","price":310,"stock":5,"article":"753 48 818","image":""},
+  {"id":66,"name":"Валик для фасадов АКОР ролик-макси 250 мм, полиакрил 18 мм, кронштейн 8 мм, Мастер 753 48 824","category":"Малярные инструменты","price":370,"stock":5,"article":"753 48 824","image":""},
+  {"id":67,"name":"Валик для эмалей АКОР ролик-макси 180 мм, полиакрил 12 мм, кронштейн 8 мм, Мастер 752 48 818","category":"Малярные инструменты","price":285,"stock":5,"article":"752 48 818","image":""},
+  {"id":68,"name":"Валик для эмалей АКОР ролик-макси 250 мм, полиакрил 12 мм, кронштейн 8 мм, Мастер 752 48 824","category":"Малярные инструменты","price":350,"stock":5,"article":"752 48 824","image":""},
+  {"id":69,"name":"Валик для эмалей АКОР ролик-мини 110 мм, полиамид 12 мм, кронштейн 6 мм, Мастер 502 30 110","category":"Малярные инструменты","price":110,"stock":5,"article":"502 30 110","image":""},
+  {"id":70,"name":"Валик для эмалей АКОР ролик-мини 150 мм, полиамид 12 мм, кронштейн 6 мм, Мастер 502 30 150","category":"Малярные инструменты","price":120,"stock":5,"article":"502 30 150","image":""},
+  {"id":71,"name":"Валик для эмалей АКОР ролик-мини 60 мм, полиамид 12 мм, кронштейн 6 мм, Мастер 502 30 060","category":"Малярные инструменты","price":80,"stock":5,"article":"502 30 060","image":""},
+  {"id":72,"name":"Валик НЕЙЛОН 250мм МАСТЕР для штукатурок АКОР 781 68 825","category":"Малярные инструменты","price":750,"stock":1,"article":"781 68 825","image":""},
+  {"id":73,"name":"Валик универсальный АКОР ролик-макси 180 мм, полиэстер 13 мм, кронштейн 6 мм, Евро 231 35 618","category":"Малярные инструменты","price":175,"stock":5,"article":"231 35 618","image":""},
+  {"id":74,"name":"Валик универсальный АКОР ролик-макси 180 мм, поролон 10 мм, кронштейн 6 мм, Стандарт 205 35 618","category":"Малярные инструменты","price":140,"stock":5,"article":"205 35 618","image":""},
+  {"id":75,"name":"Валик универсальный АКОР ролик-макси 250 мм, полиэстер 13 мм, кронштейн 6 мм, Евро 231 35 624","category":"Малярные инструменты","price":210,"stock":5,"article":"231 35 624","image":""},
+  {"id":76,"name":"Валик универсальный АКОР ролик-макси 250 мм, полиэстер 18 мм, кронштейн 6 мм, Евро 234 35 624","category":"Малярные инструменты","price":225,"stock":5,"article":"234 35 624","image":""},
+  {"id":77,"name":"Валик универсальный АКОР ролик-макси 250 мм, поролон 10 мм, кронштейн 6 мм, Стандарт 205 35 624","category":"Малярные инструменты","price":170,"stock":5,"article":"205 35 624","image":""},
+  {"id":78,"name":"Валик универсальный АКОР ролик-мини 110 мм, текстиль 4–18 мм, кронштейн 6 мм, Стандарт 520 30 110","category":"Малярные инструменты","price":75,"stock":5,"article":"520 30 110","image":""},
+  {"id":79,"name":"Ванночка малярная АКОР для валиков с роликами до 110 мм, 150х300 мм, 400 мл, Эксперт 301 15 027","category":"Малярные инструменты","price":70,"stock":10,"article":"301 15 027","image":""},
+  {"id":80,"name":"Ванночка малярная АКОР для валиков с роликами до 270 мм, 370х340 мм, 1,3 л, Эксперт 301 37 034","category":"Малярные инструменты","price":150,"stock":9,"article":"301 37 034","image":""},
+  {"id":81,"name":"Ванночка малярная АКОР для роликов до 170 мм, 300 мл, Эксперт 301 20 020","category":"Малярные инструменты","price":60,"stock":5,"article":"301 20 020","image":""},
+  {"id":82,"name":"ВВГ-Пнг(A)-LS 3х1,5 ГОСТ Дмитров-кабель 000001041, м","category":"Кабели и провода","price":88,"stock":400,"article":"ВВГ-3х1,5","image":""},
+  {"id":83,"name":"ВВГ-Пнг(А) 2х2,5 ГОСТ Дмитров-кабель, м","category":"Кабели и провода","price":93,"stock":500,"article":"ВВГ-2х2,5","image":""},
+  {"id":84,"name":"ВВГ-Пнг(А) 2х4 ГОСТ Дмитров-кабель, м","category":"Кабели и провода","price":131,"stock":100,"article":"ВВГ-2x4","image":""},
+  {"id":85,"name":"ВВГ-Пнг(А) 2х6 ГОСТ Дмитров-кабель, м","category":"Кабели и провода","price":191,"stock":100,"article":"ВВГ-2x6","image":""},
+  {"id":86,"name":"ВВГ-Пнг(А) 3х6 ГОСТ Дмитров-кабель, м","category":"Кабели и провода","price":250,"stock":100,"article":"ВВГ-3х6","image":""},
+  {"id":87,"name":"ВВГ-Пнг(А)-LS 3х2,5 ГОСТ Дмитров-кабель 000001042, м","category":"Кабели и провода","price":129,"stock":500,"article":"ВВГ-3х2,5","image":""},
+  {"id":88,"name":"Встраиваемый светильник Smartbuy под лампу GX53 белый SBL-04WH-GX53","category":"Светильники","price":110,"stock":10,"article":"SBL-04WH-GX53","image":""},
+  {"id":89,"name":"Встраиваемый светильник Smartbuy под лампу GX53 бронза SBL-05BR-GX53","category":"Светильники","price":110,"stock":10,"article":"SBL-05BR-GX53","image":""},
+  {"id":90,"name":"Встраиваемый светильник Smartbuy под лампу GX53 хром SBL-04CH-GX53","category":"Светильники","price":110,"stock":10,"article":"SBL-04CH-GX53","image":""},
+  {"id":91,"name":"Выключатель SE AtlasDesign 1-клав. 10A сх.1 10АХ с/з мех. беж. ATN000211S (20/160)","category":"Розетки и выключатели","price":175,"stock":10,"article":"ATN000211S","image":""},
+  {"id":92,"name":"Выключатель SE AtlasDesign 1-клав. с/м мех. беж. ATN000211 (20/160)","category":"Розетки и выключатели","price":160,"stock":20,"article":"ATN000211","image":""},
+  {"id":93,"name":"Выключатель SE AtlasDesign 1-клав. с/м мех. бел. ATN000111 (20/160)","category":"Розетки и выключатели","price":160,"stock":20,"article":"ATN000111","image":""},
+  {"id":94,"name":"Выключатель SE AtlasDesign 2-клав. с/м мех. беж. ATN000251 (20/160)","category":"Розетки и выключатели","price":210,"stock":20,"article":"ATN000251","image":""},
+  {"id":95,"name":"Выключатель SE AtlasDesign 2-клав. с/м мех. бел. ATN000151 (20/160)","category":"Розетки и выключатели","price":205,"stock":20,"article":"ATN000151","image":""},
+  {"id":96,"name":"Выключатель SE AtlasDesign 3-клав. с/м мех. бежев. ATN000231 (20/160)","category":"Розетки и выключатели","price":345,"stock":5,"article":"ATN000231","image":""},
+  {"id":97,"name":"Выключатель SE AtlasDesign 3-клав. с/м мех. бел. ATN000131 (20/160)","category":"Розетки и выключатели","price":350,"stock":10,"article":"ATN000131","image":""},
+  {"id":98,"name":"Выключатель Smartbuy 1-клавишный 10А белый Юпитер SBE-03w-10-SW1-0","category":"Розетки и выключатели","price":60,"stock":10,"article":"SBE-03w-10-SW1-0","image":""},
+  {"id":99,"name":"Выключатель Smartbuy 2-клавишный 10А белый Юпитер SBE-03w-10-SW2-0","category":"Розетки и выключатели","price":75,"stock":10,"article":"SBE-03w-10-SW2-0","image":""},
+  {"id":100,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 10А 4.5кА (C) M634110C","category":"Автоматические выключатели","price":150,"stock":12,"article":"M634110C","image":""},
+  {"id":101,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 16А 4.5кА (C) M634116C","category":"Автоматические выключатели","price":130,"stock":48,"article":"M634116C","image":""},
+  {"id":102,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 20А 4.5кА (C) M634120C","category":"Автоматические выключатели","price":150,"stock":36,"article":"M634120C","image":""},
+  {"id":103,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 25А 4.5кА (C) M634125C","category":"Автоматические выключатели","price":130,"stock":36,"article":"M634125C","image":""},
+  {"id":104,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 32А 4.5кА (C) M634132C","category":"Автоматические выключатели","price":155,"stock":12,"article":"M634132C","image":""},
+  {"id":105,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 40А 4.5кА (C) M634140C","category":"Автоматические выключатели","price":160,"stock":12,"article":"M634140C","image":""},
+  {"id":106,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 50А 4.5кА (C) M634150C","category":"Автоматические выключатели","price":190,"stock":12,"article":"M634150C","image":""},
+  {"id":107,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 63А 4.5кА (C) M634163C","category":"Автоматические выключатели","price":175,"stock":12,"article":"M634163C","image":""},
+  {"id":108,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 1P 6А 4.5кА (C) M634106C","category":"Автоматические выключатели","price":150,"stock":12,"article":"M634106C","image":""},
+  {"id":109,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 10А 4.5кА (C) M634210C","category":"Автоматические выключатели","price":360,"stock":6,"article":"M634210C","image":""},
+  {"id":110,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 16А 4.5кА (C) M634216C","category":"Автоматические выключатели","price":320,"stock":6,"article":"M634216C","image":""},
+  {"id":111,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 20А 4.5кА (C) M634220C","category":"Автоматические выключатели","price":345,"stock":6,"article":"M634220C","image":""},
+  {"id":112,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 25А 4.5кА (C) M634225C","category":"Автоматические выключатели","price":310,"stock":12,"article":"M634225C","image":""},
+  {"id":113,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 32А 4.5кА (C) M634232C","category":"Автоматические выключатели","price":310,"stock":18,"article":"M634232C","image":""},
+  {"id":114,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 40А 4.5кА (C) M634240C","category":"Автоматические выключатели","price":320,"stock":18,"article":"M634240C","image":""},
+  {"id":115,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 50А 4.5кА (C) M634250C","category":"Автоматические выключатели","price":370,"stock":12,"article":"M634250C","image":""},
+  {"id":116,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 2P 63А 4.5кА (C) M634263C","category":"Автоматические выключатели","price":355,"stock":12,"article":"M634263C","image":""},
+  {"id":117,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 10А 4.5кА (C) M634310C","category":"Автоматические выключатели","price":470,"stock":4,"article":"M634310C","image":""},
+  {"id":118,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 16А 4.5кА (C) M634316C","category":"Автоматические выключатели","price":450,"stock":4,"article":"M634316C","image":""},
+  {"id":119,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 20А 4.5кА (C) M634320C","category":"Автоматические выключатели","price":490,"stock":4,"article":"M634320C","image":""},
+  {"id":120,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 25А 4.5кА (C) M634325C","category":"Автоматические выключатели","price":410,"stock":4,"article":"M634325C","image":""},
+  {"id":121,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 32А 4.5кА (C) M634332C","category":"Автоматические выключатели","price":440,"stock":8,"article":"M634332C","image":""},
+  {"id":122,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 40А 4.5кА (C) M634340C","category":"Автоматические выключатели","price":450,"stock":8,"article":"M634340C","image":""},
+  {"id":123,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 50А 4.5кА (C) M634350C","category":"Автоматические выключатели","price":560,"stock":8,"article":"M634350C","image":""},
+  {"id":124,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 3P 63А 4.5кА (C) M634363C","category":"Автоматические выключатели","price":550,"stock":8,"article":"M634363C","image":""},
+  {"id":125,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 4P 32А 4.5кА (C) M634432C","category":"Автоматические выключатели","price":880,"stock":3,"article":"M634432C","image":""},
+  {"id":126,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 4P 40А 4.5кА (C) M634440C","category":"Автоматические выключатели","price":890,"stock":3,"article":"M634440C","image":""},
+  {"id":127,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 4P 50А 4.5кА (C) M634450C","category":"Автоматические выключатели","price":920,"stock":3,"article":"M634450C","image":""},
+  {"id":128,"name":"Выключатель автомат. EKF PROxima ВА 47-63N 4P 63А 4.5кА (C) M634463C","category":"Автоматические выключатели","price":965,"stock":3,"article":"M634463C","image":""},
+  {"id":129,"name":"Выключатель автомат. IEK BА47-29 1P 25А 4.5кА C MVA20-1-025-C","category":"Автоматические выключатели","price":140,"stock":36,"article":"MVA20-1-025-C","image":""},
+  {"id":130,"name":"Выключатель автомат. IEK ВА47-29 1P 06А 4.5кА C MVA20-1-006-C","category":"Автоматические выключатели","price":160,"stock":12,"article":"MVA20-1-006-C","image":""},
+  {"id":131,"name":"Выключатель автомат. IEK ВА47-29 1P 10А 4.5кА C MVA20-1-010-C","category":"Автоматические выключатели","price":155,"stock":12,"article":"MVA20-1-010-C","image":""},
+  {"id":132,"name":"Выключатель автомат. IEK ВА47-29 1P 20А 4.5кА C MVA20-1-020-C","category":"Автоматические выключатели","price":160,"stock":36,"article":"MVA20-1-020-C","image":""},
+  {"id":133,"name":"Выключатель автомат. IEK ВА47-29 1P 32А 4.5кА C MVA20-1-032-C","category":"Автоматические выключатели","price":160,"stock":12,"article":"MVA20-1-032-C","image":""},
+  {"id":134,"name":"Выключатель автомат. IEK ВА47-29 1P 40А 4.5кА C MVA20-1-040-C","category":"Автоматические выключатели","price":230,"stock":12,"article":"MVA20-1-040-C","image":""},
+  {"id":135,"name":"Выключатель автомат. IEK ВА47-29 1P 50А 4.5кА С MVA20-1-050-C","category":"Автоматические выключатели","price":190,"stock":12,"article":"MVA20-1-050-C","image":""},
+  {"id":136,"name":"Выключатель автомат. IEK ВА47-29 1P 63А 4.5кА С MVA20-1-063-C","category":"Автоматические выключатели","price":215,"stock":12,"article":"MVA20-1-063-C","image":""},
+  {"id":137,"name":"Выключатель автомат. IEK ВА47-29 1Р 16А 4,5кА C MVA20-1-016-C","category":"Автоматические выключатели","price":150,"stock":48,"article":"MVA20-1-016-C","image":""},
+  {"id":138,"name":"Выключатель автомат. IEK ВА47-29 2P 10А 4.5кА С MVA20-2-010-C","category":"Автоматические выключатели","price":400,"stock":6,"article":"MVA20-2-010-C","image":""},
+  {"id":139,"name":"Выключатель автомат. IEK ВА47-29 2P 16А 4.5кА С MVA20-2-016-C","category":"Автоматические выключатели","price":350,"stock":6,"article":"MVA20-2-016-C","image":""},
+  {"id":140,"name":"Выключатель автомат. IEK ВА47-29 2P 20А 4.5кА С MVA20-2-020-C","category":"Автоматические выключатели","price":350,"stock":12,"article":"MVA20-2-020-C","image":""},
+  {"id":141,"name":"Выключатель автомат. IEK ВА47-29 2P 25А 4.5кА C MVA20-2-025-C","category":"Автоматические выключатели","price":340,"stock":24,"article":"MVA20-2-025-C","image":""},
+  {"id":142,"name":"Выключатель автомат. IEK ВА47-29 2P 40А 4.5кА С MVA20-2-040-C","category":"Автоматические выключатели","price":330,"stock":24,"article":"MVA20-2-040-C","image":""},
+  {"id":143,"name":"Выключатель автомат. IEK ВА47-29 2P 50А 4.5кА С MVA20-2-050-C","category":"Автоматические выключатели","price":410,"stock":24,"article":"MVA20-2-050-C","image":""},
+  {"id":144,"name":"Выключатель автомат. IEK ВА47-29 2P 63А 4.5кА С MVA20-2-063-C","category":"Автоматические выключатели","price":430,"stock":24,"article":"MVA20-2-063-C","image":""},
+  {"id":145,"name":"Выключатель автомат. IEK ВА47-29 2Р 32А 4.5кА С MVA20-2-032-C","category":"Автоматические выключатели","price":340,"stock":24,"article":"MVA20-2-032-C","image":""},
+  {"id":146,"name":"Выключатель автомат. IEK ВА47-29 3P 10А 4.5кА C MVA20-3-010-C","category":"Автоматические выключатели","price":490,"stock":4,"article":"MVA20-3-010-C","image":""},
+  {"id":147,"name":"Выключатель автомат. IEK ВА47-29 3P 16А 4.5кА C MVA20-3-016-C","category":"Автоматические выключатели","price":460,"stock":4,"article":"MVA20-3-016-C","image":""},
+  {"id":148,"name":"Выключатель автомат. IEK ВА47-29 3P 20А 4.5кА С MVA20-3-020-C","category":"Автоматические выключатели","price":470,"stock":4,"article":"MVA20-3-020-C","image":""},
+  {"id":149,"name":"Выключатель автомат. IEK ВА47-29 3P 32А 4.5кА C MVA20-3-032-C","category":"Автоматические выключатели","price":450,"stock":8,"article":"MVA20-3-032-C","image":""},
+  {"id":150,"name":"Выключатель автомат. IEK ВА47-29 3P 40А 4.5кА C MVA20-3-040-C","category":"Автоматические выключатели","price":550,"stock":8,"article":"MVA20-3-040-C","image":""},
+  {"id":151,"name":"Выключатель автомат. IEK ВА47-29 3P 50А 4.5кА C MVA20-3-050-C","category":"Автоматические выключатели","price":660,"stock":8,"article":"MVA20-3-050-C","image":""},
+  {"id":152,"name":"Выключатель автомат. IEK ВА47-29 3P 63А 4.5кА C MVA20-3-063-C","category":"Автоматические выключатели","price":630,"stock":4,"article":"MVA20-3-063-C","image":""},
+  {"id":153,"name":"Выключатель проходн. Smartbuy 6А 250В бел. SBE-06-S04-w","category":"Розетки и выключатели","price":50,"stock":30,"article":"SBE-06-S04-w","image":""},
+  {"id":154,"name":"Выключатель проходн. Smartbuy 6А 250В чёрн. SBE-06-S04-b","category":"Розетки и выключатели","price":50,"stock":29,"article":"SBE-06-S04-b","image":""},
+  {"id":155,"name":"Гвоздезабивной инструмент по бетону TOUA GSN50Е","category":"Электроинструмент","price":27500,"stock":1,"article":"GSN50Е","image":""},
+  {"id":156,"name":"Гвозди по бетону TOUA EG bullet point 3,05х19 мм, 1000 шт. 30519stepEG 30519stepEGBP","category":"Крепёж и расходники","price":1250,"stock":9,"article":"30519stepEGBP","image":""},
+  {"id":157,"name":"Гвозди по бетону TOUA EG bullet point 3,05х22 мм, 1000 шт. 30522stepEG 30522stepEGBP","category":"Крепёж и расходники","price":1350,"stock":10,"article":"30522stepEGBP","image":""},
+  {"id":158,"name":"Гильза кабел. КВТ ГМЛ 10-5 опрес. лужен. медн. 41302 (100)","category":"Электромонтажные изделия","price":47,"stock":100,"article":"41302","image":""},
+  {"id":159,"name":"Гильза кабел. КВТ ГМЛ 2.5-2.6 лужен. медн. 41163 (100)","category":"Электромонтажные изделия","price":16,"stock":100,"article":"41163","image":""},
+  {"id":160,"name":"Гильза кабел. КВТ ГМЛ 4-3 лужен. медн. 41164 (100)","category":"Электромонтажные изделия","price":15,"stock":200,"article":"41164","image":""},
+  {"id":161,"name":"Гильза кабел. КВТ ГМЛ-16-6 опрес. лужен. медн. 41303 (100)","category":"Электромонтажные изделия","price":54,"stock":100,"article":"41303","image":""},
+  {"id":162,"name":"Гильза кабел. КВТ ГМЛ-П 6 лужен. медн. 67292 (108644) (100)","category":"Электромонтажные изделия","price":15,"stock":200,"article":"67292","image":""},
+  {"id":163,"name":"Гравер для резки DLT G-550, арт.1515","category":"Электроинструмент","price":8550,"stock":1,"article":"1515","image":""},
+  {"id":164,"name":"Гравер для резки и шлифовки DLT G-100, арт.1151","category":"Электроинструмент","price":5600,"stock":1,"article":"1151","image":""},
+  {"id":165,"name":"Грифель GNG смени. черн. GN-CP28-LHB (6)","category":"Инструменты","price":160,"stock":10,"article":"GNCP28LHB","image":""},
+  {"id":166,"name":"Двухсторонняя стремянка Новая Высота сталь/алюминий 2х5 ступеней 1140205","category":"Лестницы и стремянки","price":4900,"stock":1,"article":"1140205","image":""},
+  {"id":167,"name":"Двухсторонняя стремянка Новая Высота сталь/алюминий, 2х3 ступени 1140203","category":"Лестницы и стремянки","price":3170,"stock":1,"article":"1140203","image":""},
+  {"id":168,"name":"Двухсторонняя стремянка Новая Высота сталь/алюминий, 2х4 ступени 1140204","category":"Лестницы и стремянки","price":3940,"stock":1,"article":"1140204","image":""},
+  {"id":169,"name":"Джек PROconnect RJ-45 (8P8C) UTP CAT 5e прозр. 05-1021-6 (100)","category":"Электромонтажные изделия","price":5,"stock":100,"article":"05-1021-6","image":""},
+  {"id":170,"name":"Диск Hilberg TURBO HM402 Х-тип 0125х22,2х1,2мм алмаз. отрез. ультратонк. по керамограниту","category":"Оснастка и расходники","price":1280,"stock":5,"article":"HM402","image":""},
+  {"id":171,"name":"Дрель NUMBER ONE CDI 14.4/2.0-SPRO-2B ударн. бесщет аккум.","category":"Электроинструмент","price":4350,"stock":2,"article":"CDI 14.4/2.0-SPRO-2B №1","image":""},
+  {"id":172,"name":"Дрель алмазного сверления Ken 6110b","category":"Электроинструмент","price":8590,"stock":1,"article":"6110b","image":""},
+  {"id":173,"name":"Изолента Safeline ПВХ 19мм х 20м белая 9369","category":"Электромонтажные изделия","price":90,"stock":20,"article":"9369","image":""},
+  {"id":174,"name":"Изолента Safeline ПВХ 19мм х 20м желтая 9367","category":"Электромонтажные изделия","price":75,"stock":20,"article":"9367","image":""},
+  {"id":175,"name":"Изолента Safeline ПВХ 19мм х 20м зеленая 9370","category":"Электромонтажные изделия","price":85,"stock":20,"article":"9370","image":""},
+  {"id":176,"name":"Изолента Safeline ПВХ 19мм х 20м красная 9368","category":"Электромонтажные изделия","price":95,"stock":20,"article":"9368","image":""},
+  {"id":177,"name":"Изолента Safeline ПВХ 19мм х 20м серая 12124","category":"Электромонтажные изделия","price":110,"stock":20,"article":"12124","image":""},
+  {"id":178,"name":"Изолента Safeline ПВХ 19мм х 20м синяя 9371","category":"Электромонтажные изделия","price":80,"stock":27,"article":"9371","image":""},
+  {"id":179,"name":"Изолента Safeline ПВХ 19мм х 20м черная 9366","category":"Электромонтажные изделия","price":125,"stock":29,"article":"9366","image":""},
+  {"id":180,"name":"Изолента ПВХ Safeline 19 мм x 20 м желто-зеленая 12123","category":"Электромонтажные изделия","price":85,"stock":20,"article":"12123","image":""},
+  {"id":181,"name":"Инструмент для снятия изоляции КВТ WS-07 61670","category":"Ручной инструмент","price":1900,"stock":10,"article":"61670","image":""},
+  {"id":182,"name":"Инструмент для снятия изоляции КВТ WS-11 69278","category":"Ручной инструмент","price":2220,"stock":10,"article":"69278","image":""},
+  {"id":183,"name":"Инфракрасный датчик движения Smartbuy в патрон E27, 60Вт, до 6м, IP20 sbl-ms-010","category":"Датчики и автоматика","price":590,"stock":5,"article":"sbl-ms-010","image":""},
+  {"id":184,"name":"Инфракрасный датчик движения Smartbuy настенный 1200Вт, до 12м, IP44 sbl-ms-009","category":"Датчики и автоматика","price":500,"stock":5,"article":"sbl-ms-009","image":""},
+  {"id":185,"name":"Инфракрасный датчик движения Smartbuy потолочный 1200Вт, до 8м, IP33 sbl-ms-024","category":"Датчики и автоматика","price":550,"stock":5,"article":"sbl-ms-024","image":""},
+  {"id":186,"name":"Кабель витая пара PROCONNECT U/UTP, CAT 5e, PVC, 4PR, 24AWG, внутренний, серый, 305 м 01-0052, м","category":"Кабели и провода","price":35,"stock":293,"article":"01-0052","image":""},
+  {"id":187,"name":"Кабель витая пара внеш. REXANT U/UTP 2PR 24AWG CAT5e PE (OUTDOOR) чёрн. 01-0025 (305), м","category":"Кабели и провода","price":25,"stock":305,"article":"01-0025","image":""},
+  {"id":188,"name":"Кабель витая пара внешн. PROconnect UTP 4PR 24AWG CAT 5e PE (OUTDOOR) 01-0054 чёрн. (305), м","category":"Кабели и провода","price":39,"stock":305,"article":"01-0054","image":""},
+  {"id":189,"name":"Кабель коакс. SAT 703 B Cu/Al/Cu 64% 75 Ом PROconnect бел. 01-2431-6 (100)","category":"Кабели и провода","price":40,"stock":100,"article":"01-2431-6","image":""},
+  {"id":190,"name":"Кабель-канал IEK ЭЛЕКОР 15х10мм L2000мм парапет. бел. CKK10-015-010-1-K01 (144)","category":"Кабель-каналы и трубы","price":35,"stock":142,"article":"CKK10-015-010-1-K01","image":""},
+  {"id":191,"name":"Кабель-канал IEK ЭЛЕКОР 20х10мм L2000мм парапет. бел. CKK10-020-010-1-K01 (96)","category":"Кабель-каналы и трубы","price":45,"stock":96,"article":"CKK10-020-010-1-K01","image":""},
+  {"id":192,"name":"Кабель-канал IEK ЭЛЕКОР 25х16мм L2000мм парапет. бел. CKK10-025-016-1-K01 (50)","category":"Кабель-каналы и трубы","price":70,"stock":50,"article":"CKK10-025-016-1-K01","image":""},
+  {"id":193,"name":"Кабель-канал IEK ЭЛЕКОР 40х25мм L2000мм парапет. бел. CKK10-040-025-1-K01 (24)","category":"Кабель-каналы и трубы","price":125,"stock":18,"article":"CKK10-040-025-1-K01","image":""},
+  {"id":194,"name":"Канцелярский нож INGCO 158х100х18 мм HKNS16618","category":"Ручной инструмент","price":150,"stock":12,"article":"HKNS16618","image":""},
+  {"id":195,"name":"Карандаш маляр. LEKON PROFI плоск. оранж. 014016 (10/100/1000)","category":"Малярные инструменты","price":30,"stock":10,"article":"014016","image":""},
+  {"id":196,"name":"Карандаш маляр. LEKON овал. зел. 014014 (10/100/1000)","category":"Малярные инструменты","price":10,"stock":10,"article":"014014","image":""},
+  {"id":197,"name":"Карандаш маляр. LEKON овал. оранж. 014012 (10/100/1000)","category":"Малярные инструменты","price":10,"stock":10,"article":"014012","image":""},
+  {"id":198,"name":"Карандаш механический строительный GNG GN-CP28-MC GNCP28MC","category":"Инструменты","price":560,"stock":10,"article":"GNCP28MC","image":""},
+  {"id":199,"name":"Каучуковая вилка ЭРА V8-B-IP44 с заземлением прямая 16A, IP44, черная Б0044540","category":"Электромонтажные изделия","price":170,"stock":20,"article":"Б0044540","image":""},
+  {"id":200,"name":"Каучуковая вилка ЭРА V8REDIP44 з/з, прямая, 16A, IP44, красная Б0044547","category":"Электромонтажные изделия","price":170,"stock":19,"article":"Б0044547","image":""},
+  {"id":201,"name":"Каучуковая колодка ЭРА K-2e-B-IP44 с заземлением 2гнезда 16A IP44 черная Б0044544","category":"Удлинители и разветвители","price":410,"stock":5,"article":"Б0044544","image":""},
+  {"id":202,"name":"Каучуковая колодка ЭРА K-3e-B-IP44 с заземлением 3гнезда 16A IP44 черная Б0044545","category":"Удлинители и разветвители","price":520,"stock":5,"article":"Б0044545","image":""},
+  {"id":203,"name":"Каучуковая колодка ЭРА K-3e-RED-IP44 с заземлением 3гнезда 16A IP44 красная Б0044552","category":"Удлинители и разветвители","price":540,"stock":4,"article":"Б0044552","image":""},
+  {"id":204,"name":"Каучуковая колодка ЭРА K-4e-B-IP44 с заземлением 4гнезда 16A IP44 черная Б0044546","category":"Удлинители и разветвители","price":720,"stock":5,"article":"Б0044546","image":""},
+  {"id":205,"name":"Каучуковая колодка ЭРА K2eREDIP44 с заземлением 2гнезда 16A IP44 красная Б0044551","category":"Удлинители и разветвители","price":420,"stock":5,"article":"Б0044551","image":""},
+  {"id":206,"name":"Каучуковая колодка ЭРА K4eREDIP44 с заземлением 4гнезда 16A IP44 красная Б0044553","category":"Удлинители и разветвители","price":735,"stock":5,"article":"Б0044553","image":""},
+  {"id":207,"name":"Каучуковый разъем ЭРА R8BIP44 c заземлением, прямой, 16A, IP44, черный Б0044541","category":"Электромонтажные изделия","price":240,"stock":10,"article":"Б0044541","image":""},
+  {"id":208,"name":"Каучуковый разъем ЭРА R8REDIP44 c заземлением, прямой, 16A, IP44, красный Б0044548","category":"Электромонтажные изделия","price":250,"stock":10,"article":"Б0044548","image":""},
+  {"id":209,"name":"Кисть плоская для лаков АКОР ширина 100 мм, толщина 12 мм, Эксперт 171 12 100","category":"Малярные инструменты","price":250,"stock":10,"article":"171 12 100","image":""},
+  {"id":210,"name":"Кисть плоская для лаков АКОР ширина 25 мм, толщина 10 мм, Эксперт 171 10 025","category":"Малярные инструменты","price":55,"stock":10,"article":"171 10 025","image":""},
+  {"id":211,"name":"Кисть плоская для лаков АКОР ширина 35 мм, толщина 10 мм, Эксперт 171 10 035","category":"Малярные инструменты","price":80,"stock":10,"article":"171 10 035","image":""},
+  {"id":212,"name":"Кисть плоская для лаков АКОР ширина 50 мм, толщина 12 мм, Эксперт 171 12 050","category":"Малярные инструменты","price":100,"stock":10,"article":"171 12 050","image":""},
+  {"id":213,"name":"Кисть плоская для лаков АКОР ширина 70 мм, толщина 12 мм, Эксперт 171 12 070","category":"Малярные инструменты","price":150,"stock":10,"article":"171 12 070","image":""},
+  {"id":214,"name":"Кисть плоская для эмалей АКОР ширина 25 мм, толщина 10 мм, Эксперт 172 10 025","category":"Малярные инструменты","price":50,"stock":10,"article":"172 10 025","image":""},
+  {"id":215,"name":"Кисть плоская для эмалей АКОР ширина 35 мм, толщина 10 мм, Эксперт 172 10 035","category":"Малярные инструменты","price":110,"stock":20,"article":"172 10 035","image":""},
+  {"id":216,"name":"Кисть плоская для эмалей АКОР ширина 70 мм, толщина 12 мм, Эксперт 172 12 070","category":"Малярные инструменты","price":150,"stock":10,"article":"172 12 070","image":""},
+  {"id":217,"name":"Кисть плоская универсальная АКОР ширина 100 мм, толщина 12 мм, 137 12 100","category":"Малярные инструменты","price":115,"stock":10,"article":"137 12 100","image":""},
+  {"id":218,"name":"Кисть плоская универсальная АКОР ширина 25 мм, толщина 10 мм 137 10 025","category":"Малярные инструменты","price":30,"stock":10,"article":"137 10 025","image":""},
+  {"id":219,"name":"Кисть плоская универсальная АКОР ширина 35 мм, толщина 10 мм 137 10 035","category":"Малярные инструменты","price":45,"stock":10,"article":"137 10 035","image":""},
+  {"id":220,"name":"Кисть плоская универсальная АКОР ширина 50 мм, толщина 12 мм 137 12 050","category":"Малярные инструменты","price":55,"stock":10,"article":"137 12 050","image":""},
+  {"id":221,"name":"Кисть плоская универсальная АКОР ширина 70 мм, толщина 12 мм 137 12 070","category":"Малярные инструменты","price":80,"stock":10,"article":"137 12 070","image":""},
+  {"id":222,"name":"Кисть-ракля универсальная АКОР 100х30 мм, Стандарт 110 30 100","category":"Малярные инструменты","price":125,"stock":5,"article":"110 30 100","image":""},
+  {"id":223,"name":"Кисть-ракля универсальная АКОР 140х40 мм, Стандарт 110 40 140","category":"Малярные инструменты","price":220,"stock":5,"article":"110 40 140","image":""},
+  {"id":224,"name":"Кисть-ракля универсальная АКОР ширина 150 мм, толщина 50 мм, Стандарт 110 50 150","category":"Малярные инструменты","price":255,"stock":5,"article":"110 50 150","image":""},
+  {"id":225,"name":"Клемма EKF PROxima СМК 221-413 (0,2-4,0мм²) 3-провод. чёрн.-красн. plc-smk-221-413 (100)","category":"Клеммы и соединители","price":20,"stock":100,"article":"plc-smk-221-413","image":""},
+  {"id":226,"name":"Клемма EKF PROxima СМК 222-413 (0,08-2,5мм²) 3-провод. сер. plc-smk-413","category":"Клеммы и соединители","price":20,"stock":16,"article":"plc-smk-413","image":""},
+  {"id":227,"name":"Клемма WAGO 221-612 (0,5-6мм²) 2-полюс. прозрач.","category":"Клеммы и соединители","price":75,"stock":100,"article":"221-612","image":""},
+  {"id":228,"name":"Клемма WAGO 221-613 (0,5-6мм²) 3-полюс. прозрач.","category":"Клеммы и соединители","price":90,"stock":100,"article":"221-613","image":""},
+  {"id":229,"name":"Клемма WAGO 221-615 (0,5-6мм²) 5-полюс. прозрач.","category":"Клеммы и соединители","price":150,"stock":100,"article":"221-615","image":""},
+  {"id":230,"name":"Клемма WAGO 222-412 (0,08-2,5/4мм²) 2-полюс. сер.","category":"Клеммы и соединители","price":40,"stock":200,"article":"222-412","image":""},
+  {"id":231,"name":"Клемма WAGO 222-413 (0,08-2,5/4мм²) 3-полюс. сер.","category":"Клеммы и соединители","price":45,"stock":200,"article":"222-413","image":""},
+  {"id":232,"name":"Клемма WAGO 222-415 (0,08-2,5/4мм²) 5-полюс. сер.","category":"Клеммы и соединители","price":75,"stock":100,"article":"222-415","image":""},
+  {"id":233,"name":"Клеммная винтовая колодка REXANT KВ- 6 2,5-6, ток 6A, пoлиэтилен белый ЗВИ 07-5006","category":"Клеммы и соединители","price":50,"stock":10,"article":"07-5006","image":""},
+  {"id":234,"name":"Клеммная винтовая колодка REXANT KВ-12 4-12, ток 16A, полиэтилен белый ЗВИ 07-5012","category":"Клеммы и соединители","price":90,"stock":10,"article":"07-5012","image":""},
+  {"id":235,"name":"Клеммная винтовая колодка REXANT KВ-14 6-14, ток 20A, полиэтилен белый ЗВИ 07-5014","category":"Клеммы и соединители","price":95,"stock":10,"article":"07-5014","image":""},
+  {"id":236,"name":"Клеммная винтовая колодка REXANT KВ-4 1,5-4мм2 3А 12 пар полиэтилен белый ЗВИ 10 шт 07-5004","category":"Клеммы и соединители","price":40,"stock":10,"article":"07-5004","image":""},
+  {"id":237,"name":"Клеммная колодка винтовая REXANT KВ-10 4-10 ток 10A полиэтилен белый ЗВИ 07-5010","category":"Клеммы и соединители","price":90,"stock":10,"article":"07-5010","image":""},
+  {"id":238,"name":"Клеммы WAGO 2273-202 (0,5-2,5мм²) 2-полюс. (без пасты) прозр. корпус бел.","category":"Клеммы и соединители","price":17,"stock":100,"article":"2273-202","image":""},
+  {"id":239,"name":"Клеммы WAGO 2273-203 (0,5-2,5мм²) 3-полюс. (без пасты) прозр. корпус. оранж.","category":"Клеммы и соединители","price":20,"stock":100,"article":"2273-203","image":""},
+  {"id":240,"name":"Клеммы WAGO 2273-205 (0,5-2,5мм²) 5-полюс. (без пасты) прозр. корпус жёлт.","category":"Клеммы и соединители","price":25,"stock":100,"article":"2273-205","image":""},
+  {"id":241,"name":"Контактор EKF PROxima 50А 220В NO+NC КМЭ ctr-s-50-220","category":"Контакторы и пускатели","price":2140,"stock":1,"article":"ctr-s-50-220","image":""},
+  {"id":242,"name":"Контактор EKF PROxima КМЭ 12А 220В 1NO ctr-s-12-220","category":"Контакторы и пускатели","price":760,"stock":2,"article":"ctr-s-12-220","image":""},
+  {"id":243,"name":"Контактор EKF PROxima КМЭ 12А 380В 1NO ctr-s-12-380","category":"Контакторы и пускатели","price":650,"stock":2,"article":"ctr-s-12-380","image":""},
+  {"id":244,"name":"Контактор EKF PROxima КМЭ 18А 220В 1NO ctr-s-18-220","category":"Контакторы и пускатели","price":590,"stock":3,"article":"ctr-s-18-220","image":""},
+  {"id":245,"name":"Контактор EKF PROxima КМЭ 18А 380В 1NO КМЭ ctr-s-18-380","category":"Контакторы и пускатели","price":750,"stock":3,"article":"ctr-s-18-380","image":""},
+  {"id":246,"name":"Контактор EKF PROxima КМЭ 25А 380В 1NO ctr-s-25-380","category":"Контакторы и пускатели","price":815,"stock":2,"article":"ctr-s-25-380","image":""},
+  {"id":247,"name":"Контактор EKF PROxima КМЭ 32А 220В 1NO ctr-s-32-220","category":"Контакторы и пускатели","price":840,"stock":4,"article":"ctr-s-32-220","image":""},
+  {"id":248,"name":"Контактор EKF PROxima КМЭ 32А 380В 1NO ctr-s-32-380","category":"Контакторы и пускатели","price":1150,"stock":4,"article":"ctr-s-32-380","image":""},
+  {"id":249,"name":"Контактор EKF PROxima КМЭ 40А 220В NO+NC ctr-s-40-220","category":"Контакторы и пускатели","price":1840,"stock":1,"article":"ctr-s-40-220","image":""},
+  {"id":250,"name":"Контактор EKF PROxima КМЭ 40А 380В NO+NC ctr-s-40-380","category":"Контакторы и пускатели","price":1730,"stock":1,"article":"ctr-s-40-380","image":""},
+  {"id":251,"name":"Контактор EKF PROxima КМЭ 50А 380В NO+NC ctr-s-50-380","category":"Контакторы и пускатели","price":2540,"stock":1,"article":"ctr-s-50-380","image":""},
+  {"id":252,"name":"Контактор EKF PROxima КМЭ 65А 220В NO+NC ctr-s-65-220","category":"Контакторы и пускатели","price":2190,"stock":1,"article":"ctr-s-65-220","image":""},
+  {"id":253,"name":"Контактор EKF PROxima КМЭ 9А 220В NO ctr-s-9-220","category":"Контакторы и пускатели","price":630,"stock":2,"article":"ctr-s-9-220","image":""},
+  {"id":254,"name":"Контактор EKF PROxima КМЭ 9А 380В NO ctr-s-9-380","category":"Контакторы и пускатели","price":550,"stock":2,"article":"ctr-s-9-380","image":""},
+  {"id":255,"name":"Коробка распред. SE 100х100х50мм для сплош. стен зел. IMT35122 (72)","category":"Коробки и щиты","price":75,"stock":72,"article":"IMT35122","image":""},
+  {"id":256,"name":"Коробка распред. SE Ø100х50мм для сплош. стен зел. IMT35121 (84)","category":"Коробки и щиты","price":50,"stock":83,"article":"IMT35121","image":""},
+  {"id":257,"name":"Коробка распред. Промрукав 100х100х40мм для прям. монт. двухк. безгал. сер. 60-0303 (90)","category":"Коробки и щиты","price":125,"stock":90,"article":"60-0303","image":""},
+  {"id":258,"name":"Коробка распред. Промрукав 70х70х40мм для прям. монтажа чёрн. 60-0200-9005 (150)","category":"Коробки и щиты","price":80,"stock":142,"article":"60-0200-9005","image":""},
+  {"id":259,"name":"Коробка установ. GUSI ELECTRIC С3Е3 Евро Ø68х45мм IP30 син. (220)","category":"Коробки и щиты","price":20,"stock":215,"article":"С3Е3","image":""},
+  {"id":260,"name":"Коробка установ. GUSI ELECTRIC СП С3М2 Евро Ø68х45мм син. (220)","category":"Коробки и щиты","price":15,"stock":220,"article":"С3М2 ЕВРО","image":""},
+  {"id":261,"name":"Коробка установ. SE Ø68(65)x45мм IP20 для сплош. стен зел. IMT35100 (200)","category":"Коробки и щиты","price":20,"stock":200,"article":"IMT35100","image":""},
+  {"id":262,"name":"Коробка установ. SE Ø68(65)х60мм IP30 для сплош. стен зел. IMT35101 (120)","category":"Коробки и щиты","price":20,"stock":117,"article":"IMT35101","image":""},
+  {"id":263,"name":"Коронка алмазная KRANZ 72мм М16 турбо-сегмент хвостовик SDS-plus KR-90-0175","category":"Оснастка и расходники","price":3500,"stock":1,"article":"KR-90-0175","image":""},
+  {"id":264,"name":"Корпус IEK KREPTA 3 ЩРВ-П-12 280х87х222мм IP41 бел. дв. прозр. MKP12-V-12-40-10","category":"Коробки и щиты","price":1170,"stock":10,"article":"MKP12-V-12-40-10","image":""},
+  {"id":265,"name":"Корпус IEK KREPTA 3 ЩРВ-П-24 345х300х87мм IP41 MKP12-V-24-40-10","category":"Коробки и щиты","price":2430,"stock":2,"article":"MKP12-V-24-40-10","image":""},
+  {"id":266,"name":"Корпус IEK KREPTA 3 ЩРВ-П-4 222х136х87мм IP41 бел. дв. прозр. MKP12-V-04-40-20","category":"Коробки и щиты","price":750,"stock":3,"article":"MKP12-V-04-40-20","image":""},
+  {"id":267,"name":"Корпус IEK KREPTA 3 ЩРВ-П-6 222х172х87мм IP41 MKP12-V-06-40-20","category":"Коробки и щиты","price":850,"stock":6,"article":"MKP12-V-06-40-20","image":""},
+  {"id":268,"name":"Корпус IEK KREPTA 3 ЩРВ-П-8 IP41 пластик. бел. дв. прозр MKP12-V-08-40-20","category":"Коробки и щиты","price":850,"stock":10,"article":"MKP12-V-08-40-20","image":""},
+  {"id":269,"name":"Корпус встраив. IEK KREPTA 3 ЩРВ-П-18 252х365х102мм IP41 MKP12-V-18-40-10","category":"Коробки и щиты","price":1680,"stock":5,"article":"MKP12-V-18-40-10","image":""},
+  {"id":270,"name":"Корпус навесн. IEK KREPTA 3 ЩРН-П-12 IP41 255х200х97мм MKP12-N-12-40-10","category":"Коробки и щиты","price":1050,"stock":5,"article":"MKP12-N-12-40-10","image":""},
+  {"id":271,"name":"Корпус навесн. IEK KREPTA 3 ЩРН-П-18 IP41 пластик. бел. дв. черн. MKP12-N-18-40-10","category":"Коробки и щиты","price":1600,"stock":3,"article":"MKP12-N-18-40-10","image":""},
+  {"id":272,"name":"Корпус навесн. IEK KREPTA 3 ЩРН-П-24 IP41 327х270х102мм бел. дв. прозр. MKP12-N-24-40-10","category":"Коробки и щиты","price":1980,"stock":2,"article":"MKP12-N-24-40-10","image":""},
+  {"id":273,"name":"Корпус навесн. IEK KREPTA 3 ЩРН-П-4 IP41 200х112х93мм бел. дв. прозр. MKP12-N-04-40-20","category":"Коробки и щиты","price":750,"stock":3,"article":"MKP12-N-04-40-20","image":""},
+  {"id":274,"name":"Корпус навесн. IEK KREPTA 3 ЩРН-П-6 IP41 200х150х97мм бел. дв. прозр. MKP12-N-06-40-20","category":"Коробки и щиты","price":1070,"stock":5,"article":"MKP12-N-06-40-20","image":""},
+  {"id":275,"name":"Корпус навесн. IEK KREPTA 3 ЩРН-П-8 IP41 184х97х200мм MKP12-N-08-40-20","category":"Коробки и щиты","price":890,"stock":5,"article":"MKP12-N-08-40-20","image":""},
+  {"id":276,"name":"Крепёж-клипса Ruvinil Ø16мм для трубы пластик сер. К01116 (150)","category":"Крепёж и расходники","price":3,"stock":750,"article":"К01116","image":""},
+  {"id":277,"name":"Крепёж-клипса Ruvinil Ø20мм для трубы пластик сер. К01120 (120)","category":"Крепёж и расходники","price":4,"stock":600,"article":"К01120","image":""},
+  {"id":278,"name":"Крепёж-клипса Ruvinil Ø25мм для трубы пластик сер. К01125 (100)","category":"Крепёж и расходники","price":5,"stock":200,"article":"К01125","image":""},
+  {"id":279,"name":"Крепёж-клипса Ruvinil Ø32мм для трубы пластик сер. К01132 (80)","category":"Крепёж и расходники","price":7,"stock":80,"article":"К01132","image":""},
+  {"id":280,"name":"Крепёж-клипса Промрукав Ø16мм для монтаж. пистолета сер. PR13.0119 (100)(1100)","category":"Крепёж и расходники","price":5,"stock":1100,"article":"PR13.0119","image":""},
+  {"id":281,"name":"Крепёж-клипса Промрукав Ø16мм для труб пистолет чёрн. PR13.0131 (100/1100)","category":"Крепёж и расходники","price":6,"stock":400,"article":"PR13.0131","image":""},
+  {"id":282,"name":"Крепёж-клипса Промрукав Ø20мм для монтаж. пистолета сер. PR13.0120 (100)","category":"Крепёж и расходники","price":5,"stock":1000,"article":"PR13.0120","image":""},
+  {"id":283,"name":"Крепёж-клипса Промрукав Ø20мм для труб пистолет чёрн. PR13.0132 (100/900)","category":"Крепёж и расходники","price":6,"stock":500,"article":"PR13.0132","image":""},
+  {"id":284,"name":"Круг алмазный гибкий шлифовальный АГШК Master Line (100х2 мм; №100; сухая) Diam 000566","category":"Оснастка и расходники","price":470,"stock":10,"article":"000566","image":""},
+  {"id":285,"name":"Круг алмазный гибкий шлифовальный АГШК Master Line (100х2 мм; №200; сухая) Diam 000567","category":"Оснастка и расходники","price":470,"stock":10,"article":"000567","image":""},
+  {"id":286,"name":"Круг алмазный гибкий шлифовальный АГШК Master Line (100х2 мм; №400; сухая) Diam 000568","category":"Оснастка и расходники","price":650,"stock":10,"article":"000568","image":""},
+  {"id":287,"name":"Круг алмазный гибкий шлифовальный АГШК Master Line (100х2 мм; №50; сухая) Diam 000565","category":"Оснастка и расходники","price":470,"stock":10,"article":"000565","image":""},
+  {"id":288,"name":"Лампа cветодиодная FERON 12W 230V GX53 6400K, LB-453 25868","category":"Лампочки и светильники","price":85,"stock":20,"article":"25868","image":""},
+  {"id":289,"name":"Лампа светодиодная SAFFIT 100W 230V Е27-E40 6400K, SBHP1100 55101","category":"Лампочки и светильники","price":760,"stock":2,"article":"55101","image":""},
+  {"id":290,"name":"Лампа светодиодная SAFFIT 40W 230V E27-E40 6400K, SBHP1040 55093","category":"Лампочки и светильники","price":210,"stock":7,"article":"55093","image":""},
+  {"id":291,"name":"Лампа светодиодная SAFFIT 50W 230V E27-E40 6400K, SBHP1050 55095","category":"Лампочки и светильники","price":310,"stock":7,"article":"55095","image":""},
+  {"id":292,"name":"Лампа светодиодная SAFFIT 60W 230V E27-E40 6400K, SBHP1060 55097","category":"Лампочки и светильники","price":360,"stock":7,"article":"55097","image":""},
+  {"id":293,"name":"Лампа светодиодная SAFFIT 70W 230V E27-E40 6400K, SBHP1070 55099","category":"Лампочки и светильники","price":500,"stock":5,"article":"55099","image":""},
+  {"id":294,"name":"Лезвия STAYER Master 18мм сегмент. (10шт/уп) 09150-S10","category":"Ручной инструмент","price":60,"stock":20,"article":"09150-S10","image":""},
+  {"id":295,"name":"Лента маляр. NOVAROLL 48мм*100м бумаж. 0212-0181х (6/24)","category":"Малярные инструменты","price":180,"stock":36,"article":"0212-0181","image":""},
+  {"id":296,"name":"Магнитный компактный уровень ЗУБР Компакт3-М 150 мм 34552","category":"Измерительный инструмент","price":780,"stock":2,"article":"34552","image":""},
+  {"id":297,"name":"Магнитный пускатель EKF 65А ~380В малогаб 1NO 1NC КМЭ ctr-s-65-380","category":"Контакторы и пускатели","price":2290,"stock":1,"article":"ctr-s-65-380","image":""},
+  {"id":298,"name":"Маркер LEKON Ekonom перманент. красн. 012413","category":"Инструменты","price":20,"stock":10,"article":"012413","image":""},
+  {"id":299,"name":"Маркер LEKON Ekonom перманент. чёрн. 012483","category":"Инструменты","price":20,"stock":10,"article":"012483","image":""},
+  {"id":300,"name":"Маркер LEKON Pika перманент. бел. 012591 (10/100)","category":"Инструменты","price":60,"stock":10,"article":"012591","image":""},
+  {"id":301,"name":"Маркер LEKON Pika перманент. чёрн. 012581 (10/100)","category":"Инструменты","price":60,"stock":9,"article":"012581","image":""},
+  {"id":302,"name":"Маркер LEKON ReFresh перманент.заправляемый черный 012083","category":"Инструменты","price":40,"stock":10,"article":"012083","image":""},
+  {"id":303,"name":"Маркер LEKON WHITE перманент. бел. 012393 (12/144)","category":"Инструменты","price":60,"stock":9,"article":"012393","image":""},
+  {"id":304,"name":"Маркер перманентный LEKON ReFresh заправляемый красный 012013","category":"Инструменты","price":40,"stock":10,"article":"012013","image":""},
+  {"id":305,"name":"Маркер перманентный БЕЛЫЙ, удлиненный наконечник LEKON Pika 45 012594","category":"Инструменты","price":70,"stock":10,"article":"012594","image":""},
+  {"id":306,"name":"Маркер перманентный КРАСНЫЙ, удлиненный наконечник LEKON Pika 45 012514","category":"Инструменты","price":70,"stock":10,"article":"012514","image":""},
+  {"id":307,"name":"Маркер перманентный ЧЕРНЫЙ, линия 3 мм, д/склад/работ LEKON LOGISTIC 012183","category":"Инструменты","price":30,"stock":10,"article":"012183","image":""},
+  {"id":308,"name":"Маркер перманентный ЧЕРНЫЙ, удлиненный наконечник LEKON Pika 45 012584","category":"Инструменты","price":70,"stock":8,"article":"012584","image":""},
+  {"id":309,"name":"Маркер-краска LEKON Standart 4мм строит. бел. 011904 (12/144/1296)","category":"Инструменты","price":65,"stock":12,"article":"011904","image":""},
+  {"id":310,"name":"Маркер-краска LEKON Standart 4мм строит. красн. 011104 (12/144/1296)","category":"Инструменты","price":65,"stock":12,"article":"011104","image":""},
+  {"id":311,"name":"Маркер-краска LEKON Standart 4мм строит. чёрн. 011804 (12/144/1296)","category":"Инструменты","price":65,"stock":12,"article":"011804","image":""},
+  {"id":312,"name":"Маркер-краска с нитроэмалью, синий, Lekon Standart, 12/144/1296 011604","category":"Инструменты","price":65,"stock":12,"article":"011604","image":""},
+  {"id":313,"name":"Набор алмазных дисков DLT Ø45мм, с титановым покрытием для гравера, 10шт, арт.1898","category":"Оснастка и расходники","price":85,"stock":30,"article":"1898","image":""},
+  {"id":314,"name":"Набор алмазных дисков DLT Ø50мм, с титановым покрытием для гравера, 10шт, арт.1499","category":"Оснастка и расходники","price":115,"stock":30,"article":"1499","image":""},
+  {"id":315,"name":"Набор алмазных дисков DLT Ø60мм, с титановым покрытием для гравера, 10шт, арт.1899","category":"Оснастка и расходники","price":95,"stock":29,"article":"1899","image":""},
+  {"id":316,"name":"Набор грифелей 3 цвета (черный, красный, желтый)","category":"Инструменты","price":80,"stock":10,"article":"","image":""},
+  {"id":317,"name":"Набор КВТ QUICK PRO в сумке СТВ+9 89183","category":"Ручной инструмент","price":6990,"stock":2,"article":"89183","image":""},
+  {"id":318,"name":"Наконечник IEK JG-16 луж. медн. UNP40-016-06-08 (2400)","category":"Электромонтажные изделия","price":35,"stock":30,"article":"UNP40-016-06-08","image":""},
+  {"id":319,"name":"Наконечник IEK JG-25 луж. медн. UNP40-025-07-08 (2400)","category":"Электромонтажные изделия","price":50,"stock":30,"article":"UNP40-025-07-08","image":""},
+  {"id":320,"name":"Наконечник IEK ТА 16-8-6 DL-16 ИЭК UNP10-016-06-08","category":"Электромонтажные изделия","price":20,"stock":30,"article":"UNP10-016-06-08","image":""},
+  {"id":321,"name":"Наконечник IEK ТА 25-8.5-7 DL-25мм опрес. алюм. UNP10-025-07-08 (1800)","category":"Электромонтажные изделия","price":30,"stock":20,"article":"UNP10-025-07-08","image":""},
+  {"id":322,"name":"Наконечник кабел. IEK ТА 35-10.5-8.5 DL-35мм опрес. алюм. UNP10-035-08-10 (1500)","category":"Электромонтажные изделия","price":30,"stock":20,"article":"UNP10-035-08-10","image":""},
+  {"id":323,"name":"Наконечник кабел. IEK ТА 50-10.5-9.8 DL-50мм опрес. алюм. UNP10-050-09-10","category":"Электромонтажные изделия","price":45,"stock":15,"article":"UNP10-050-09-10","image":""},
+  {"id":324,"name":"Наконечник кабел. IEK ТА 70-12-11.5 DL-70мм опрес. алюм. UNP10-070-11-12 (10)","category":"Электромонтажные изделия","price":55,"stock":10,"article":"UNP10-070-11-12","image":""},
+  {"id":325,"name":"Наконечник кабел. IEK ТМЛ 10-6.2-6 JG-10 опрес. лужен. медн. UNP40-010-06-06 (4800)","category":"Электромонтажные изделия","price":30,"stock":20,"article":"UNP40-010-06-06","image":""},
+  {"id":326,"name":"Наконечник кабел. IEK ТМЛ 35-8.2-8 JG-35 опрес. лужен. медн. UNP40-035-08-08 (1200)","category":"Электромонтажные изделия","price":65,"stock":10,"article":"UNP40-035-08-08","image":""},
+  {"id":327,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ 1,5-12мм² изолир. чёрн. nhvi-1.5-12 (50)","category":"Электромонтажные изделия","price":2,"stock":200,"article":"nhvi-1.5-12","image":""},
+  {"id":328,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ 1.0-12мм² изолир. красн. nhvi-1.0-12 (50)","category":"Электромонтажные изделия","price":2,"stock":100,"article":"nhvi-1.0-12","image":""},
+  {"id":329,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ 2.5-12мм² изолир. син. nhvi-2.5-12 (50)","category":"Электромонтажные изделия","price":3,"stock":300,"article":"nhvi-2.5-12","image":""},
+  {"id":330,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ 4,0-12мм² изолир. сер. nhvi-4.0-12 (50)","category":"Электромонтажные изделия","price":3,"stock":200,"article":"nhvi-4.0-12","image":""},
+  {"id":331,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ 6,0-12мм² изолир. жёлт. nhvi-6.0-12 (50)","category":"Электромонтажные изделия","price":4,"stock":100,"article":"nhvi-6.0-12","image":""},
+  {"id":332,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ(2) 2,5-10мм² изолир. син. nhvi2-2.5-10 (50)","category":"Электромонтажные изделия","price":3,"stock":100,"article":"nhvi2-2.5-10","image":""},
+  {"id":333,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ(2) 4-12мм² изолир. сер. nhvi2-4.0-12 (50)","category":"Электромонтажные изделия","price":105,"stock":100,"article":"nhvi2-4.0-12","image":""},
+  {"id":334,"name":"Наконечник штырев. втулоч. EKF PROxima НШвИ(2) 6,0-14мм² изолир. жёлт. nhvi2-6.0-14 (50)","category":"Электромонтажные изделия","price":6,"stock":50,"article":"nhvi2-6.0-14","image":""},
+  {"id":335,"name":"Настольный светодиод.светильник IN HOME PLUS ССО-18Б 12Вт 3-6,5К 600Лм сенсорный, 4690612041056","category":"Светильники","price":1950,"stock":1,"article":"4690612041056","image":""},
+  {"id":336,"name":"Настольный светодиод.светильник IN HOME SIMPLE ССО-07Б 12Вт 600Лм сенсорный, 4690612036533","category":"Светильники","price":1450,"stock":1,"article":"4690612036533","image":""},
+  {"id":337,"name":"Нивелир лазерный DLT MW-94D PRO, арт.0184","category":"Измерительный инструмент","price":6350,"stock":2,"article":"0184","image":""},
+  {"id":338,"name":"Обжимные пресс-клещи КВТ CTK-02 56539","category":"Ручной инструмент","price":1240,"stock":3,"article":"56539","image":""},
+  {"id":339,"name":"Отвертка Kraftool Expert Cr-Mo-V сталь PZ №2x100 мм 250073-2-100","category":"Ручной инструмент","price":410,"stock":5,"article":"250073-2-100","image":""},
+  {"id":340,"name":"Отвертка KRAFTOOL Х-Drive PH2x100 250072-2-100","category":"Ручной инструмент","price":410,"stock":5,"article":"250072-2-100","image":""},
+  {"id":341,"name":"Отвертка KRAFTOOL Х-Drive SL 2.5x60 250071-2.5-060","category":"Ручной инструмент","price":280,"stock":5,"article":"250071-2.5-060","image":""},
+  {"id":342,"name":"Отвертка KRAFTOOL Х-Drive SL 4х90 250071-4.0-090","category":"Ручной инструмент","price":320,"stock":5,"article":"250071-4.0-090","image":""},
+  {"id":343,"name":"Отвертка KRAFTOOL Х-Drive SL 6x125 250071-6.5-125","category":"Ручной инструмент","price":480,"stock":5,"article":"250071-6.5-125","image":""},
+  {"id":344,"name":"Панель (LED) универсальная Smartbuy Pro 72W 180/1195 /6500K SBL-UNIEMC1195-72W-65","category":"Лампочки и светильники","price":1220,"stock":4,"article":"SBL-UNIEMC1195-72W-65","image":""},
+  {"id":345,"name":"Панель (LED) универсальная Smartbuy матовая Pro 40W 25 мм /6500K /4 SBL-UMEMC-40W-65","category":"Лампочки и светильники","price":1050,"stock":4,"article":"SBL-UMEMC-40W-65","image":""},
+  {"id":346,"name":"Патрон Smartbuy Е14, пластиковый, с кольцом, термостойкий пластик, белый SBE-LHP-sr-E14","category":"Электромонтажные изделия","price":15,"stock":20,"article":"SBE-LHP-sr-E14","image":""},
+  {"id":347,"name":"Патрон Smartbuy Е27 пластиковый с кольцом, термостойкий пластик, белый SBE-LHP-sr-E27","category":"Электромонтажные изделия","price":30,"stock":20,"article":"SBE-LHP-sr-E27","image":""},
+  {"id":348,"name":"Патрон Smartbuy Е27, пластиковый, подвесной, с клеммной колодкой, белый SBE-LHP-tbw-E27","category":"Электромонтажные изделия","price":60,"stock":50,"article":"SBE-LHP-tbw-E27","image":""},
+  {"id":349,"name":"Патрон Smartbuy Е27, пластиковый, подвесной, с клеммной колодкой, черный SBE-LHP-tbb-E27","category":"Электромонтажные изделия","price":65,"stock":50,"article":"SBE-LHP-tbb-E27","image":""},
+  {"id":350,"name":"Патрон SMARTBUY Е27, пластиковый, подвесной, термостойкий пластик, белый SBE-LHP-s-E27","category":"Электромонтажные изделия","price":20,"stock":50,"article":"SBE-LHP-s-E27","image":""},
+  {"id":351,"name":"Патрон Smartbuy карболитовый настенный, Е27, черный, наклонный SBE-LHB-w-E27","category":"Электромонтажные изделия","price":40,"stock":20,"article":"SBE-LHB-w-E27","image":""},
+  {"id":352,"name":"Патрон Smartbuy карболитовый подвесной, Е14, черный SBE-LHB-s-E14","category":"Электромонтажные изделия","price":35,"stock":20,"article":"SBE-LHB-s-E14","image":""},
+  {"id":353,"name":"Патрон Smartbuy карболитовый подвесной, Е27, черный SBE-LHB-s-E27","category":"Электромонтажные изделия","price":30,"stock":20,"article":"SBE-LHB-s-E27","image":""},
+  {"id":354,"name":"Патрон Smartbuy карболитовый потолочный, Е27, черный, прямой SBE-LHB-c-E27","category":"Электромонтажные изделия","price":40,"stock":20,"article":"SBE-LHB-c-E27","image":""},
+  {"id":355,"name":"Патрон Smartbuy карболитовый с кольцом, Е14, черный SBE-LHB-sr-E14","category":"Электромонтажные изделия","price":40,"stock":20,"article":"SBE-LHB-sr-E14","image":""},
+  {"id":356,"name":"Патрон Smartbuy карболитовый с кольцом, Е27, черный SBE-LHB-sr-E27","category":"Электромонтажные изделия","price":30,"stock":20,"article":"SBE-LHB-sr-E27","image":""},
+  {"id":357,"name":"Патрон керамический SMARTBUY E27 /400 SBE-LHC-s-E27","category":"Электромонтажные изделия","price":20,"stock":50,"article":"SBE-LHC-s-E27","image":""},
+  {"id":358,"name":"Переключатель SE AtlasDesign 1-клав. с/м мех. бел. ATN000161 (20/160)","category":"Розетки и выключатели","price":265,"stock":10,"article":"ATN000161","image":""},
+  {"id":359,"name":"Переключатель SE AtlasDesign 2-клав. с/м мех. беж. ATN000265 (20/160)","category":"Розетки и выключатели","price":470,"stock":5,"article":"ATN000265","image":""},
+  {"id":360,"name":"Переключатель SE AtlasDesign 2-клав. с/м мех. бел. ATN000165 (20/160)","category":"Розетки и выключатели","price":470,"stock":5,"article":"ATN000165","image":""},
+  {"id":361,"name":"Перманентный маркер LEKON черный DUO двухсторонний 012281","category":"Инструменты","price":30,"stock":12,"article":"012281","image":""},
+  {"id":362,"name":"Перфоратор EH1500/30-PRO №1","category":"Электроинструмент","price":8350,"stock":2,"article":"EH1500/30-PRO №1","image":""},
+  {"id":363,"name":"Перчатки KRAFTOOL с покр. из вспенен. нитрила эласт. 10(XL) 11285-XL","category":"Спецодежда и защита","price":380,"stock":20,"article":"11285-XL","image":""},
+  {"id":364,"name":"Перчатки KRAFTOOL с покр. из вспенен. нитрила эласт. 8(M) 11285-M","category":"Спецодежда и защита","price":380,"stock":20,"article":"11285-M","image":""},
+  {"id":365,"name":"Перчатки KRAFTOOL с покр. из вспенен. нитрила эласт. 9(L) 11285-L","category":"Спецодежда и защита","price":380,"stock":20,"article":"11285-L","image":""},
+  {"id":366,"name":"Перчатки обливные зеленые СВС","category":"Спецодежда и защита","price":24,"stock":200,"article":"СВС","image":""},
+  {"id":367,"name":"Перчатки с полиуретановым покрытием ЗУБР размер L 11275-L_z01","category":"Спецодежда и защита","price":90,"stock":28,"article":"11275-L_z01","image":""},
+  {"id":368,"name":"Перчатки с полиуретановым покрытием ЗУБР размер M 11275-M_z01","category":"Спецодежда и защита","price":90,"stock":29,"article":"11275-M_z01","image":""},
+  {"id":369,"name":"Перчатки с полиуретановым покрытием ЗУБР размер XL 11275-XL_z01","category":"Спецодежда и защита","price":90,"stock":27,"article":"11275-XL_z01","image":""},
+  {"id":370,"name":"Плоскогубцы Вихрь 200мм переставн. 73/6/3/8","category":"Ручной инструмент","price":310,"stock":3,"article":"73/6/3/8","image":""},
+  {"id":371,"name":"Плоскогубцы ЗУБР ПРОФЕССИОНАЛ Бульдог 180мм 2201-1-18_z02","category":"Ручной инструмент","price":880,"stock":5,"article":"2201-1-18_z02","image":""},
+  {"id":372,"name":"Площадка под стяжку Промрукав прям. монтажа бел. PR13.0343 (100/2000)","category":"Крепёж и расходники","price":395,"stock":20,"article":"PR13.0343","image":""},
+  {"id":373,"name":"Площадка под стяжку Промрукав прям. монтажа чёрн. PR13.0342 (100/2000)","category":"Крепёж и расходники","price":395,"stock":20,"article":"PR13.0342","image":""},
+  {"id":374,"name":"Площадка под стяжку Промрукав прям. монтажа чёрн. усил. PR13.0460 (50/750)","category":"Крепёж и расходники","price":350,"stock":3,"article":"PR13.0460","image":""},
+  {"id":375,"name":"Пресс-клещи CTK-01 КВТ 56538","category":"Ручной инструмент","price":1440,"stock":3,"article":"56538","image":""},
+  {"id":376,"name":"Пресс-клещи KBT ПКВ-6 80754","category":"Ручной инструмент","price":580,"stock":3,"article":"80754","image":""},
+  {"id":377,"name":"Пресс-клещи для RJ разъемов КВТ JT-01 55928","category":"Ручной инструмент","price":700,"stock":3,"article":"55928","image":""},
+  {"id":378,"name":"Пресс-клещи для RJ разъемов КВТ JT-03 79759","category":"Ручной инструмент","price":1630,"stock":3,"article":"79759","image":""},
+  {"id":379,"name":"Пресс-клещи для RJ разъемов КВТ JT-210 84824","category":"Ручной инструмент","price":560,"stock":3,"article":"84824","image":""},
+  {"id":380,"name":"Пресс-клещи КВТ CTK-03 56540","category":"Ручной инструмент","price":1470,"stock":3,"article":"56540","image":""},
+  {"id":381,"name":"Пресс-клещи КВТ CTK-04 56541","category":"Ручной инструмент","price":1300,"stock":3,"article":"56541","image":""},
+  {"id":382,"name":"Пресс-клещи КВТ CTK-05 56542","category":"Ручной инструмент","price":1390,"stock":3,"article":"56542","image":""},
+  {"id":383,"name":"Пресс-клещи КВТ CTK-06 56543","category":"Ручной инструмент","price":950,"stock":3,"article":"56543","image":""},
+  {"id":384,"name":"Пресс-клещи КВТ CTK-08 56545","category":"Ручной инструмент","price":1670,"stock":3,"article":"56545","image":""},
+  {"id":385,"name":"Пресс-клещи КВТ CTK-09 58773","category":"Ручной инструмент","price":1100,"stock":3,"article":"58773","image":""},
+  {"id":386,"name":"Пресс-клещи КВТ CTK-10 63028","category":"Ручной инструмент","price":1670,"stock":3,"article":"63028","image":""},
+  {"id":387,"name":"Пресс-клещи КВТ CTK-11 74851","category":"Ручной инструмент","price":1100,"stock":3,"article":"74851","image":""},
+  {"id":388,"name":"Пресс-клещи КВТ CTK-12 66609","category":"Ручной инструмент","price":1100,"stock":3,"article":"66609","image":""},
+  {"id":389,"name":"Пресс-клещи КВТ CTK-13 85445","category":"Ручной инструмент","price":1600,"stock":3,"article":"85445","image":""},
+  {"id":390,"name":"Пресс-клещи КВТ CTK-14 69970","category":"Ручной инструмент","price":1300,"stock":3,"article":"69970","image":""},
+  {"id":391,"name":"Пресс-клещи КВТ CTK-15 69971","category":"Ручной инструмент","price":1670,"stock":3,"article":"69971","image":""},
+  {"id":392,"name":"Пресс-клещи КВТ CTK-18 85446","category":"Ручной инструмент","price":1570,"stock":3,"article":"85446","image":""},
+  {"id":393,"name":"Пресс-клещи КВТ CTК-16 серия ПРОФИ 90969","category":"Ручной инструмент","price":1690,"stock":3,"article":"90969","image":""},
+  {"id":394,"name":"Пресс-клещи КВТ ПК-16м 78866","category":"Ручной инструмент","price":2100,"stock":3,"article":"78866","image":""},
+  {"id":395,"name":"Пресс-клещи КВТ ПК-16у 64702","category":"Ручной инструмент","price":2000,"stock":2,"article":"64702","image":""},
+  {"id":396,"name":"Пресс-клещи КВТ ПК-25у серия ПРОФИ усиленные 90954","category":"Ручной инструмент","price":1670,"stock":3,"article":"90954","image":""},
+  {"id":397,"name":"Пресс-клещи КВТ ПКВ-50 74596","category":"Ручной инструмент","price":2550,"stock":3,"article":"74596","image":""},
+  {"id":398,"name":"Пресс-клещи КВТ СТС-Д 85740","category":"Ручной инструмент","price":1430,"stock":3,"article":"85740","image":""},
+  {"id":399,"name":"Пресс-клещи ПКВш-16м 79761","category":"Ручной инструмент","price":4790,"stock":3,"article":"79761","image":""},
+  {"id":400,"name":"Пресс-клещи с набором матриц КВТ СТС-А 85137","category":"Ручной инструмент","price":1670,"stock":3,"article":"85137","image":""},
+  {"id":401,"name":"Пресс-клещи шестигранные КВТ ПКВш-10 77669","category":"Ручной инструмент","price":1780,"stock":3,"article":"77669","image":""},
+  {"id":402,"name":"Пускатель магнитный КМЭ 25А катушка управления 220В АС малогабаритный 1NO ctr-s-25-220 EKF","category":"Контакторы и пускатели","price":830,"stock":2,"article":"ctr-s-25-220","image":""},
+  {"id":403,"name":"Пылесос строительный VC1300/15-1 №1","category":"Электроинструмент","price":5150,"stock":2,"article":"VC1300/15-1 №1","image":""},
+  {"id":404,"name":"Рамка SE AtlasDesign 1-пост. беж. ATN000201 (20/120)","category":"Розетки и выключатели","price":55,"stock":40,"article":"ATN000201","image":""},
+  {"id":405,"name":"Рамка SE AtlasDesign 1-пост. бел. ATN000101 (20/120)","category":"Розетки и выключатели","price":55,"stock":40,"article":"ATN000101","image":""},
+  {"id":406,"name":"Рамка SE AtlasDesign 2 поста беж. ATN000202 (30/180)","category":"Розетки и выключатели","price":90,"stock":10,"article":"ATN000202","image":""},
+  {"id":407,"name":"Рамка SE AtlasDesign 2 поста бел. ATN000102 (30/180)","category":"Розетки и выключатели","price":90,"stock":10,"article":"ATN000102","image":""},
+  {"id":408,"name":"Рамка SE AtlasDesign 3-пост. беж. ATN000203 (15/90)","category":"Розетки и выключатели","price":165,"stock":10,"article":"ATN000203","image":""},
+  {"id":409,"name":"Рамка SE AtlasDesign 3-пост. бел. ATN000103 (15/90)","category":"Розетки и выключатели","price":165,"stock":10,"article":"ATN000103","image":""},
+  {"id":410,"name":"Рамка SE AtlasDesign 4-пост. беж. ATN000204 (15/90)","category":"Розетки и выключатели","price":255,"stock":10,"article":"ATN000204","image":""},
+  {"id":411,"name":"Рамка SE AtlasDesign 4-пост. бел. ATN000104 (15/90)","category":"Розетки и выключатели","price":250,"stock":10,"article":"ATN000104","image":""},
+  {"id":412,"name":"Рамка SE AtlasDesign 5 постов беж. ATN000205 (5/30)","category":"Розетки и выключатели","price":365,"stock":3,"article":"ATN000205","image":""},
+  {"id":413,"name":"Рамка SE AtlasDesign 5 постов бел. ATN000105 (5/30)","category":"Розетки и выключатели","price":350,"stock":3,"article":"ATN000105","image":""},
+  {"id":414,"name":"Розетка SE AtlasDesign 1-ая 16A с/у б/з мех. беж. ATN000241 (20/160)","category":"Розетки и выключатели","price":155,"stock":20,"article":"ATN000241","image":""},
+  {"id":415,"name":"Розетка SE AtlasDesign 1-ая 16A с/у с/з мех. бел. ATN000143 (20/160)","category":"Розетки и выключатели","price":180,"stock":40,"article":"ATN000143","image":""},
+  {"id":416,"name":"Розетка SE AtlasDesign 1-ая 16А с/у б/з мех. бел. ATN000141 (20/160)","category":"Розетки и выключатели","price":160,"stock":20,"article":"ATN000141","image":""},
+  {"id":417,"name":"Розетка SE AtlasDesign 1-ая 16А с/у с/з мех. беж. ATN000243 (20/160)","category":"Розетки и выключатели","price":180,"stock":40,"article":"ATN000243","image":""},
+  {"id":418,"name":"Розетка SE AtlasDesign 1-ая комп. RJ45 с/у б/з мех. беж. ATN000283 (10/60)","category":"Розетки и выключатели","price":710,"stock":5,"article":"ATN000283","image":""},
+  {"id":419,"name":"Розетка SE AtlasDesign 1-ая комп. RJ45 с/у б/з мех. бел. ATN000183 (10/60)","category":"Розетки и выключатели","price":660,"stock":5,"article":"ATN000183","image":""},
+  {"id":420,"name":"Розетка SE AtlasDesign 1-ая телев. (Антенна/TV коннектор) с/у мех. беж. ATN000293 (10)","category":"Розетки и выключатели","price":220,"stock":5,"article":"ATN000293","image":""},
+  {"id":421,"name":"Розетка SE AtlasDesign 1-ая телев. (Антенна/TV коннектор) с/у мех. бел. ATN000193 (10)","category":"Розетки и выключатели","price":230,"stock":5,"article":"ATN000193","image":""},
+  {"id":422,"name":"Розетка SE AtlasDesign 2-ая 16A с/у б/з в сборе беж. ATN000220 (15/90)","category":"Розетки и выключатели","price":240,"stock":15,"article":"ATN000220","image":""},
+  {"id":423,"name":"Розетка SE AtlasDesign 2-ая 16A с/у б/з в сборе бел. ATN000120 (15/90)","category":"Розетки и выключатели","price":245,"stock":15,"article":"ATN000120","image":""},
+  {"id":424,"name":"Розетка SE AtlasDesign 2-ая 16A с/у с/з в сборе беж. ATN000224 (10/60)","category":"Розетки и выключатели","price":290,"stock":10,"article":"ATN000224","image":""},
+  {"id":425,"name":"Розетка SE AtlasDesign 2-ая 16A с/у с/з в сборе бел. ATN000124 (10/60)","category":"Розетки и выключатели","price":295,"stock":10,"article":"ATN000124","image":""},
+  {"id":426,"name":"Розетка Smartbuy 1-местная 10А без заземления белая, керамика Юпитер SBE-03w-10-S1-N-c","category":"Розетки и выключатели","price":80,"stock":10,"article":"SBE-03w-10-S1-N-c","image":""},
+  {"id":427,"name":"Розетка Smartbuy 1-местная 16А с заземлением белая, керамика Юпитер SBE-03w-16-S1-Z-c","category":"Розетки и выключатели","price":100,"stock":10,"article":"SBE-03w-16-S1-Z-c","image":""},
+  {"id":428,"name":"Розетка Smartbuy 2-местная 10А без заземления белая, керамика Юпитер SBE-03w-10-S2-N-c","category":"Розетки и выключатели","price":120,"stock":10,"article":"SBE-03w-10-S2-N-c","image":""},
+  {"id":429,"name":"Розетка Smartbuy 2-местная 16А с заземлением белая, керамика Юпитер SBE-03w-16-S2-Z-c","category":"Розетки и выключатели","price":140,"stock":10,"article":"SBE-03w-16-S2-Z-c","image":""},
+  {"id":430,"name":"Рулетка KRAFTOOL X-Drive 3м/19мм с ударостойким обрезиненным корпусом 34122-03-19_z02","category":"Измерительный инструмент","price":370,"stock":5,"article":"34122-03-19_z02","image":""},
+  {"id":431,"name":"Рулетка KRAFTOOL X-Drive 5м/25мм с ударостойким обрезиненным корпусом 34122-05-25_z02","category":"Измерительный инструмент","price":550,"stock":5,"article":"34122-05-25_z02","image":""},
+  {"id":432,"name":"Рулетка Stayer BlackMax 10м / 25мм 3410-10_z02","category":"Измерительный инструмент","price":480,"stock":5,"article":"3410-10_z02","image":""},
+  {"id":433,"name":"Рулетка Stayer BlackMax 5м / 19мм 3410-05_z02","category":"Измерительный инструмент","price":280,"stock":5,"article":"3410-05_z02","image":""},
+  {"id":434,"name":"Рулетка профессиональная с автостопом KRAFTOOL AutoStop, 10 м x 25 мм 3412-10-25_z01","category":"Измерительный инструмент","price":1650,"stock":5,"article":"3412-10-25_z01","image":""},
+  {"id":435,"name":"Рулетка профессиональная с автостопом KRAFTOOL AutoStop, 3 м x 16 мм 3412-3-16_z01","category":"Измерительный инструмент","price":600,"stock":5,"article":"3412-3-16_z01","image":""},
+  {"id":436,"name":"Рулетка профессиональная с автостопом KRAFTOOL AutoStop, 5 м x 25 мм 3412-5-25_z01","category":"Измерительный инструмент","price":1070,"stock":5,"article":"3412-5-25_z01","image":""},
+  {"id":437,"name":"Рулетка с лазерным дальномером Ermenrich (Эрменрих) Reel SLR540, фиолетовый 84581","category":"Измерительный инструмент","price":3390,"stock":2,"article":"84581","image":""},
+  {"id":438,"name":"Сверло алмазное DH-DE525 82x65 мм, M16, R, 7LSP для подрозетников Адель DHDED5258265167","category":"Оснастка и расходники","price":3990,"stock":3,"article":"DHDED5258265167","image":""},
+  {"id":439,"name":"Сверло алмазное для подрозетников DH-DE400 (72/65 мм; M16; 6 сегментов) Адель ДУУ00005755","category":"Оснастка и расходники","price":3420,"stock":2,"article":"ДУУ00005755","image":""},
+  {"id":440,"name":"Сверло по керамике Delta 12 мм RENNBOHR 676012","category":"Оснастка и расходники","price":150,"stock":5,"article":"676012","image":""},
+  {"id":441,"name":"Сверло по керамике Delta 14 мм RENNBOHR 676014","category":"Оснастка и расходники","price":200,"stock":5,"article":"676014","image":""},
+  {"id":442,"name":"Сверло по керамике Delta 16 мм RENNBOHR 676016","category":"Оснастка и расходники","price":300,"stock":5,"article":"676016","image":""},
+  {"id":443,"name":"Сверло по керамике Quadro 6 мм RENNBOHR 676106","category":"Оснастка и расходники","price":160,"stock":5,"article":"676106","image":""},
+  {"id":444,"name":"Сверло по керамике Quadro 8 мм RENNBOHR 676108","category":"Оснастка и расходники","price":210,"stock":5,"article":"676108","image":""},
+  {"id":445,"name":"Светильник потолочный (LED) универсальный Smartbuy (панель) Pro 36W /6500K SBL-UNITEMC-36W-65","category":"Лампочки и светильники","price":730,"stock":6,"article":"SBL-UNITEMC-36W-65","image":""},
+  {"id":446,"name":"Светильник потолочный (LED) универсальный Smartbuy (панель) Pro 48W /6500K SBL-UNITEMC-48W-65","category":"Лампочки и светильники","price":850,"stock":6,"article":"SBL-UNITEMC-48W-65","image":""},
+  {"id":447,"name":"Светильник потолочный (LED) универсальный Smartbuy (панель) Pro 50W /6500K SBL-UMEMC-50W-65","category":"Лампочки и светильники","price":1170,"stock":4,"article":"SBL-UMEMC-50W-65","image":""},
+  {"id":448,"name":"Светильник светод. IN HOME NEO SIMPLE-12065-WH 120Вт 230В 6500K 9600Лм 460x70мм белый 4690612061986","category":"Лампочки и светильники","price":1580,"stock":2,"article":"4690612061986","image":""},
+  {"id":449,"name":"Светильник светод. IN HOME NEO SIMPLE-5565-BL 55Вт 230В 6500K 4400Лм 375x59мм черный 4690612060835","category":"Лампочки и светильники","price":810,"stock":2,"article":"4690612060835","image":""},
+  {"id":450,"name":"Светильник светод. IN HOME NEO SIMPLE-5565-WH 55Вт 230В 6500K 4400Лм 375x59мм белый 4690612060828","category":"Лампочки и светильники","price":810,"stock":2,"article":"4690612060828","image":""},
+  {"id":451,"name":"Светильник светод. IN HOME NEO SIMPLE-7565-BL 75Вт 230В 6500K 6000Лм 373x58мм черный 4690612064451","category":"Лампочки и светильники","price":860,"stock":2,"article":"4690612064451","image":""},
+  {"id":452,"name":"Светильник светод. IN HOME NEO SIMPLE-7565-WH 75Вт 230В 6500K 6000Лм 370x60мм белый 4690612062549","category":"Лампочки и светильники","price":860,"stock":2,"article":"4690612062549","image":""},
+  {"id":453,"name":"Светильник светод. IN HOME NEO SIMPLE-9565-BL 95Вт 230В 6500K 7600Лм 460x67мм черный 4690612060873","category":"Лампочки и светильники","price":1280,"stock":2,"article":"4690612060873","image":""},
+  {"id":454,"name":"Светильник светод. IN HOME NEO SIMPLE-9565-WH 95Вт 230В 6500K 7600Лм 460x67мм белый 4690612060866","category":"Лампочки и светильники","price":1280,"stock":2,"article":"4690612060866","image":""},
+  {"id":455,"name":"Светодиодная лампа - шар E27 10W 4000K FERON LB-92 25458","category":"Лампочки и светильники","price":70,"stock":30,"article":"25458","image":""},
+  {"id":456,"name":"Светодиодная лампа - шар E27 10W 6400K FERON LB-92 25459","category":"Лампочки и светильники","price":90,"stock":30,"article":"25459","image":""},
+  {"id":457,"name":"Светодиодная лампа - шар E27 12W 4000K FERON LB-93 25487","category":"Лампочки и светильники","price":90,"stock":30,"article":"25487","image":""},
+  {"id":458,"name":"Светодиодная лампа - шар E27 12W 6400K FERON LB-93 25490","category":"Лампочки и светильники","price":90,"stock":30,"article":"25490","image":""},
+  {"id":459,"name":"Светодиодная лампа - шарик E27 7W 6400K FERON LB-95 25483","category":"Лампочки и светильники","price":85,"stock":10,"article":"25483","image":""},
+  {"id":460,"name":"Светодиодная лампа , FERON 12W 230V GX53 4000K, LB-453 25835","category":"Лампочки и светильники","price":85,"stock":20,"article":"25835","image":""},
+  {"id":461,"name":"Светодиодная лампа FERON 11W 230V E14 4000K, LB-750 25947","category":"Лампочки и светильники","price":95,"stock":20,"article":"25947","image":""},
+  {"id":462,"name":"Светодиодная лампа FERON 11W 230V E14 6400K, LB-750 25948","category":"Лампочки и светильники","price":95,"stock":20,"article":"25948","image":""},
+  {"id":463,"name":"Светодиодная лампа FERON 11W 230V E27 4000K, LB-750 25950","category":"Лампочки и светильники","price":95,"stock":20,"article":"25950","image":""},
+  {"id":464,"name":"Светодиодная лампа FERON 11W 230V E27 6400K, LB-750 25951","category":"Лампочки и светильники","price":115,"stock":20,"article":"25951","image":""},
+  {"id":465,"name":"Светодиодная лампа FERON 15W 230V GX53 4000K, LB-454 25836","category":"Лампочки и светильники","price":110,"stock":20,"article":"25836","image":""},
+  {"id":466,"name":"Светодиодная лампа FERON 15W 230V GX53 6400K, LB-454 25869","category":"Лампочки и светильники","price":110,"stock":20,"article":"25869","image":""},
+  {"id":467,"name":"Светодиодная лампа FERON 20W 230V E27 4000K, LB-98 25788","category":"Лампочки и светильники","price":120,"stock":40,"article":"25788","image":""},
+  {"id":468,"name":"Светодиодная лампа FERON 20W 230V E27 6400K, LB-98 25789","category":"Лампочки и светильники","price":130,"stock":40,"article":"25789","image":""},
+  {"id":469,"name":"Светодиодная лампа FERON 25W 230V E27 4000K, LB-100 25791","category":"Лампочки и светильники","price":180,"stock":40,"article":"25791","image":""},
+  {"id":470,"name":"Светодиодная лампа FERON 25W 230V E27 6400K, LB-100 25792","category":"Лампочки и светильники","price":150,"stock":40,"article":"25792","image":""},
+  {"id":471,"name":"Светодиодная лампа FERON 9W 230V E27 4000K, LB-550 25805","category":"Лампочки и светильники","price":100,"stock":10,"article":"25805","image":""},
+  {"id":472,"name":"Светодиодная лампа FERON 9W 230V E27 6400K, LB-550 25806","category":"Лампочки и светильники","price":100,"stock":10,"article":"25806","image":""},
+  {"id":473,"name":"Светодиодная лампа FERON 9W 230V G5.3 4000K, LB-560 25840","category":"Лампочки и светильники","price":100,"stock":20,"article":"25840","image":""},
+  {"id":474,"name":"Светодиодная лампа FERON 9W 230V G5.3 6400K, LB-560 25841","category":"Лампочки и светильники","price":80,"stock":20,"article":"25841","image":""},
+  {"id":475,"name":"Светодиодная лампа FERON 9W 230V GX53 6400K, LB-452 25867","category":"Лампочки и светильники","price":80,"stock":20,"article":"25867","image":""},
+  {"id":476,"name":"Светодиодная лампа FERON LB-66 Свеча E14 7W 6400K, 38227","category":"Лампочки и светильники","price":100,"stock":20,"article":"38227","image":""},
+  {"id":477,"name":"Светодиодная лампа FERON LB-713 Свеча E14 11W 6400K, 38231","category":"Лампочки и светильники","price":115,"stock":20,"article":"38231","image":""},
+  {"id":478,"name":"Светодиодная лампа FERON LB-73 Свеча E14 9W 6400K, 38229","category":"Лампочки и светильники","price":110,"stock":20,"article":"38229","image":""},
+  {"id":479,"name":"Светодиодная лампа FERON LB-960 MR16 G5.3 13W 4000K 38189","category":"Лампочки и светильники","price":100,"stock":20,"article":"38189","image":""},
+  {"id":480,"name":"Светодиодная лампа FERON LB-960 MR16 G5.3 13W 6400K 38190","category":"Лампочки и светильники","price":100,"stock":20,"article":"38190","image":""},
+  {"id":481,"name":"Светодиодная лампа FERON LB-970, 13W, 230V E14 4000K свеча 38108","category":"Лампочки и светильники","price":125,"stock":20,"article":"38108","image":""},
+  {"id":482,"name":"Светодиодная лампа FERON LB-970, 13W, 230V E14 4000K свеча на ветру 38113","category":"Лампочки и светильники","price":130,"stock":20,"article":"38113","image":""},
+  {"id":483,"name":"Светодиодная лампа FERON LB-970, 13W, 230V E14 6400K свеча 38109","category":"Лампочки и светильники","price":125,"stock":20,"article":"38109","image":""},
+  {"id":484,"name":"Светодиодная лампа FERON LB-970, 13W, 230V E14 6400K свеча на ветру 38114","category":"Лампочки и светильники","price":115,"stock":20,"article":"38114","image":""},
+  {"id":485,"name":"Светодиодная лампа FERON Шар E27 15W 4000K LB-94 25629","category":"Лампочки и светильники","price":110,"stock":40,"article":"25629","image":""},
+  {"id":486,"name":"Светодиодная лампа MR16 G5.3 7W 4000K FERON LB-26 25236","category":"Лампочки и светильники","price":80,"stock":10,"article":"25236","image":""},
+  {"id":487,"name":"Светодиодная лампа MR16 G5.3 7W 6400K FERON LB-26 25237","category":"Лампочки и светильники","price":90,"stock":10,"article":"25237","image":""},
+  {"id":488,"name":"Светодиодная лампа Шар E27 15W 6400K FERON LB-94 25630","category":"Лампочки и светильники","price":110,"stock":40,"article":"25630","image":""},
+  {"id":489,"name":"Светодиодная лампа Шарик E14 7W 6400K FERON LB-95 25480","category":"Лампочки и светильники","price":70,"stock":10,"article":"25480","image":""},
+  {"id":490,"name":"Светодиодная рефлекторная лампа FERON LB-760, MR16 11W 230V G5.3 4000К, 930Lm 38138","category":"Лампочки и светильники","price":80,"stock":20,"article":"38138","image":""},
+  {"id":491,"name":"Светодиодная рефлекторная лампа FERON LB-760, MR16 11W 230V G5.3 6400К, 950Lm 38139","category":"Лампочки и светильники","price":85,"stock":20,"article":"38139","image":""},
+  {"id":492,"name":"Светодиодный (LED) светильник Smartbuy T5 16Вт матовый 600 мм с ДД SBL-T5-16-65","category":"Лампочки и светильники","price":330,"stock":3,"article":"SBL-T5-16-65","image":""},
+  {"id":493,"name":"Светодиодный (LED) светильник SMARTBUY T5 22Вт матовый 900 мм SBL-T5-22-65","category":"Лампочки и светильники","price":390,"stock":3,"article":"SBL-T5-22-65","image":""},
+  {"id":494,"name":"Светодиодный (LED) светильник T5 Smartbuy 30Вт матовый 1200 мм SBL-T5-30-65","category":"Лампочки и светильники","price":450,"stock":3,"article":"SBL-T5-30-65","image":""},
+  {"id":495,"name":"Светодиодный прожектор Neox ДДО-8 100Вт 230В 6500К 10500Лм 105лм/Вт IP65 4690612037097","category":"Лампочки и светильники","price":770,"stock":2,"article":"4690612037097","image":""},
+  {"id":496,"name":"Светодиодный прожектор Neox ДДО-8 150Вт 230В 6500К 15750Лм 105лм/Вт IP65 4690612037103","category":"Лампочки и светильники","price":1530,"stock":2,"article":"4690612037103","image":""},
+  {"id":497,"name":"Светодиодный прожектор Neox ДДО-8 30Вт 230В 6500К 3150Лм 105лм/Вт IP65 4690612034003","category":"Лампочки и светильники","price":360,"stock":2,"article":"4690612034003","image":""},
+  {"id":498,"name":"Светодиодный прожектор Neox ДДО-8 50Вт 230В 6500К 5250Лм 105лм/Вт IP65 4690612033990","category":"Лампочки и светильники","price":500,"stock":2,"article":"4690612033990","image":""},
+  {"id":499,"name":"СевКавКабель Провод ПВС 2х1,0 бел.(м)","category":"Кабели и провода","price":60,"stock":300,"article":"00-00000361м","image":""},
+  {"id":500,"name":"СевКавКабель Провод ПВС 2х1,5 бел.(м)","category":"Кабели и провода","price":80,"stock":300,"article":"00-00000363м","image":""},
+  {"id":501,"name":"СевКавКабель Провод ПВС 2х2,5 бел.(м)","category":"Кабели и провода","price":130,"stock":250,"article":"00-00000364м","image":""},
+  {"id":502,"name":"Система пылеудаления KRANZ М16 для дрелей и перфораторов KR-90-0170-1","category":"Оснастка и расходники","price":2740,"stock":1,"article":"KR-90-0170-1","image":""},
+  {"id":503,"name":"Складной деревянный метр KRAFTOOL PRO-90 2 м 34726","category":"Измерительный инструмент","price":535,"stock":2,"article":"34726","image":""},
+  {"id":504,"name":"Скоба IEK 12мм плоск. пластик. USK21-12-020 (20)","category":"Крепёж и расходники","price":50,"stock":20,"article":"USK21-12-020","image":""},
+  {"id":505,"name":"Скоба IEK 12мм плоск. пластик. USK21-12-100 (100)","category":"Крепёж и расходники","price":90,"stock":20,"article":"USK21-12-100","image":""},
+  {"id":506,"name":"Скоба IEK 7мм плоск. пластик. USK21-07-100 (100)","category":"Крепёж и расходники","price":65,"stock":10,"article":"USK21-07-100","image":""},
+  {"id":507,"name":"Скоба IEK 8мм плоск. пластик. USK21-08-100 (100)","category":"Крепёж и расходники","price":90,"stock":20,"article":"USK21-08-100","image":""},
+  {"id":508,"name":"Скоба IEK 9мм плоск. пластик. USK21-09-020 (20)","category":"Крепёж и расходники","price":30,"stock":20,"article":"USK21-09-020","image":""},
+  {"id":509,"name":"Скоба IEK 9мм плоск. пластик. USK21-09-100 (100)","category":"Крепёж и расходники","price":100,"stock":20,"article":"USK21-09-100","image":""},
+  {"id":510,"name":"Скоба IEK Ø10мм кругл. пластик. USK11-10-100 (100)","category":"Крепёж и расходники","price":90,"stock":20,"article":"USK11-10-100","image":""},
+  {"id":511,"name":"Скоба IEK Ø12мм кругл. пластик. USK11-12-100 (100)","category":"Крепёж и расходники","price":135,"stock":20,"article":"USK11-12-100","image":""},
+  {"id":512,"name":"Скоба IEK Ø16мм кругл. пластик. USK11-16-100 (100)","category":"Крепёж и расходники","price":190,"stock":10,"article":"USK11-16-100","image":""},
+  {"id":513,"name":"Скоба IEK Ø20мм кругл. пластик. USK11-20-100 (100)","category":"Крепёж и расходники","price":270,"stock":10,"article":"USK11-20-100","image":""},
+  {"id":514,"name":"Скоба IEK Ø6мм кругл. пластик. USK11-06-100 (100)","category":"Крепёж и расходники","price":70,"stock":20,"article":"USK11-06-100","image":""},
+  {"id":515,"name":"Скоба IEK Ø7мм кругл. пластик. USK11-07-100 (100)","category":"Крепёж и расходники","price":85,"stock":20,"article":"USK11-07-100","image":""},
+  {"id":516,"name":"Скоба IEK Ø8мм кругл. пластик. USK11-08-100 (100)","category":"Крепёж и расходники","price":80,"stock":20,"article":"USK11-08-100","image":""},
+  {"id":517,"name":"Скоба IEK Ø9мм кругл. пластик. USK11-09-020 (20)","category":"Крепёж и расходники","price":40,"stock":20,"article":"USK11-09-020","image":""},
+  {"id":518,"name":"Скоба IEK Ø9мм кругл. пластик. USK11-09-100 (100)","category":"Крепёж и расходники","price":90,"stock":20,"article":"USK11-09-100","image":""},
+  {"id":519,"name":"Скоба крепежная плоская с гвоздем d10мм пластик. (уп.100шт) IEK USK21-10-100","category":"Крепёж и расходники","price":95,"stock":20,"article":"USK21-10-100","image":""},
+  {"id":520,"name":"Стяжка кабел. REXANT 3,6x150мм нейлон. бел. 07-0150-4 (100)","category":"Крепёж и расходники","price":95,"stock":8,"article":"07-0150-4","image":""},
+  {"id":521,"name":"Стяжка кабел. REXANT 3,6x150мм нейлон. чёрн. 07-0151-4 (100)","category":"Крепёж и расходники","price":95,"stock":10,"article":"07-0151-4","image":""},
+  {"id":522,"name":"Стяжка кабел. REXANT 3,6x200мм нейлон. бел. 07-0200 (100)","category":"Крепёж и расходники","price":120,"stock":20,"article":"07-0200","image":""},
+  {"id":523,"name":"Стяжка кабел. REXANT 3,6x200мм нейлон. чёрн. 07-0201 (100)","category":"Крепёж и расходники","price":130,"stock":19,"article":"07-0201","image":""},
+  {"id":524,"name":"Стяжка кабел. REXANT 3,6x250мм нейлон. бел. 07-0250 (100)","category":"Крепёж и расходники","price":165,"stock":20,"article":"07-0250","image":""},
+  {"id":525,"name":"Стяжка кабел. REXANT 3,6x250мм нейлон. чёрн. 07-0251 (100)","category":"Крепёж и расходники","price":165,"stock":19,"article":"07-0251","image":""},
+  {"id":526,"name":"Стяжка кабел. REXANT 3,6x300мм нейлон. бел. 07-0300 (100)","category":"Крепёж и расходники","price":220,"stock":10,"article":"07-0300","image":""},
+  {"id":527,"name":"Стяжка кабел. REXANT 3,6х300мм нейлон. чёрн. 07-0301 (100)","category":"Крепёж и расходники","price":180,"stock":10,"article":"07-0301","image":""},
+  {"id":528,"name":"Стяжка кабел. REXANT 4,8x200мм нейлон. бел. 07-0200-5 (100)","category":"Крепёж и расходники","price":170,"stock":10,"article":"07-0200-5","image":""},
+  {"id":529,"name":"Стяжка кабел. REXANT 4,8x200мм нейлон. чёрн. 07-0201-5 (100)","category":"Крепёж и расходники","price":170,"stock":8,"article":"07-0201-5","image":""},
+  {"id":530,"name":"Стяжка кабел. REXANT 4,8x400мм нейлон. бел. 07-0400 (100)","category":"Крепёж и расходники","price":350,"stock":5,"article":"07-0400","image":""},
+  {"id":531,"name":"Стяжка кабел. REXANT 4,8x400мм нейлон. чёрн. 07-0401 (100)","category":"Крепёж и расходники","price":350,"stock":5,"article":"07-0401","image":""},
+  {"id":532,"name":"Стяжки кабел. REXANT 2,5x100мм нейлон. бел. 07-0109 (100)","category":"Крепёж и расходники","price":50,"stock":10,"article":"07-0109","image":""},
+  {"id":533,"name":"Стяжки кабел. REXANT 2,5х100мм нейлон. чёрн. 07-0101 (100)","category":"Крепёж и расходники","price":40,"stock":10,"article":"07-0101","image":""},
+  {"id":534,"name":"Стяжки кабел. REXANT 3,6x150мм нейлон. под винт бел. 07-0154 (100)","category":"Крепёж и расходники","price":200,"stock":10,"article":"07-0154","image":""},
+  {"id":535,"name":"Стяжки кабел. REXANT СВ-200 4,3x200мм нейлон. бел. 07-0204 (100","category":"Крепёж и расходники","price":410,"stock":10,"article":"07-0204","image":""},
+  {"id":536,"name":"Стяжки кабел. REXANT СВ-200 4,3x200мм нейлон. чёрн. 07-0205 (100)","category":"Крепёж и расходники","price":290,"stock":10,"article":"07-0205","image":""},
+  {"id":537,"name":"Тарелка для черепашек Ø100мм, Полиуретановая, арт.1299","category":"Оснастка и расходники","price":230,"stock":5,"article":"1299","image":""},
+  {"id":538,"name":"Телескопический штатив STAYER для 2-х прожекторов 56922_z01","category":"Оснастка и расходники","price":1750,"stock":1,"article":"56922_z01","image":""},
+  {"id":539,"name":"Торцевые пресс-клещи КВТ ПКВк-16т 74595","category":"Ручной инструмент","price":3500,"stock":2,"article":"74595","image":""},
+  {"id":540,"name":"Трикотажные перчатки с двойной обливной ладонью из латекса ЗУБР 11459-K10","category":"Спецодежда и защита","price":70,"stock":29,"article":"11459-K10","image":""},
+  {"id":541,"name":"Труба Ruvinil ПВХ Ø16мм гофр. гибк. лёгк. с протяж. сер. 11601(100)","category":"Кабель-каналы и трубы","price":16,"stock":500,"article":"11601(100)","image":""},
+  {"id":542,"name":"Труба Ruvinil ПВХ Ø20мм гофр. гибк. лёгк. с протяж. сер. 12001(100)","category":"Кабель-каналы и трубы","price":20,"stock":500,"article":"12001(100)","image":""},
+  {"id":543,"name":"Труба Ruvinil ПВХ Ø25мм гофр. гибк. лёгк. с протяж. сер. 12501(50)","category":"Кабель-каналы и трубы","price":33,"stock":100,"article":"12501(50)","image":""},
+  {"id":544,"name":"Труба Ruvinil ПВХ Ø32мм гофр. гибк. лёгк. с протяж. сер. 13201(25), м","category":"Кабель-каналы и трубы","price":50,"stock":100,"article":"13201(25)","image":""},
+  {"id":545,"name":"Труба Ruvinil ПНД Ø16мм гофр. гибк. лёгк. с протяж. чёрн. 21601(100), м","category":"Кабель-каналы и трубы","price":18,"stock":300,"article":"21601(100)","image":""},
+  {"id":546,"name":"Труба Ruvinil ПНД Ø20мм гофр. гибк. лёгк. с протяж. чёрн. 22001(100), м","category":"Кабель-каналы и трубы","price":27,"stock":300,"article":"22001(100)","image":""},
+  {"id":547,"name":"Труба Ruvinil ПНД Ø25мм гофр. гибк. лёгк. с протяж. чёрн. 22501(50)","category":"Кабель-каналы и трубы","price":32,"stock":100,"article":"22501(50)","image":""},
+  {"id":548,"name":"Труба Ruvinil ПНД Ø32мм гофр. гибк. лёгк. с протяж. чёрн. 23201(25), м","category":"Кабель-каналы и трубы","price":54,"stock":100,"article":"23201(25)","image":""},
+  {"id":549,"name":"Угольник MATRIX 300 мм, алюминиевый, литой 32472","category":"Измерительный инструмент","price":370,"stock":2,"article":"32472","image":""},
+  {"id":550,"name":"Удлинитель Smartbuy 3 гнезда 7 метров 16А/3,5кВт с заземлением ПВС 3х1,0 SBE-16-3-07-Z","category":"Удлинители и разветвители","price":570,"stock":2,"article":"SBE-16-3-07-Z","image":""},
+  {"id":551,"name":"Удлинитель силовой ЭРА GREEN LINE KAT2x1.540m на катушке пластик 4 розетки без заз. Б0065088","category":"Удлинители и разветвители","price":2650,"stock":1,"article":"Б0065088","image":""},
+  {"id":552,"name":"Удлинитель силовой ЭРА GREEN LINE KAT2x1.550m на катушке пластик 4 розетки без заз. Б0065097","category":"Удлинители и разветвители","price":3100,"stock":1,"article":"Б0065097","image":""},
+  {"id":553,"name":"Удлинитель силовой ЭРА KAT-2x2.5-30m на катушке пластик 4 розетки без заз. 30м ПВС 2x2.5мм2 Б0065133","category":"Удлинители и разветвители","price":2300,"stock":1,"article":"Б0065133","image":""},
+  {"id":554,"name":"Удлинитель силовой ЭРА KAT-2x2.5-40m на катушке пластик 4 розетки без заз. 0м ПВС 2x2.5мм2 Б0065077","category":"Удлинители и разветвители","price":2850,"stock":1,"article":"Б0065077","image":""},
+  {"id":555,"name":"Удлинитель силовой ЭРА KAT-2x2.5-50m на катушке пластик 4 розетки без заз. 50м ПВС 2x2.5мм2 Б0065085","category":"Удлинители и разветвители","price":3380,"stock":1,"article":"Б0065085","image":""},
+  {"id":556,"name":"Удлинитель телескопический, для кистей и валиков АКОР Эксперт 115–200 см, стальной, 301 01 020","category":"Малярные инструменты","price":330,"stock":2,"article":"301 01 020","image":""},
+  {"id":557,"name":"Удлинитель телескопический, для кистей и валиков АКОР Эксперт 90–150 см, стальной, 301 01 015","category":"Малярные инструменты","price":250,"stock":2,"article":"301 01 015","image":""},
+  {"id":558,"name":"Удлинитель электрический ЭРА CUBE, 3 розетки+4×USB-A+USB-C 1.5м чёрный CUBE-3es-1.5m-4USB-B Б0069074","category":"Удлинители и разветвители","price":1470,"stock":2,"article":"Б0069074","image":""},
+  {"id":559,"name":"Удлинитель электрический ЭРА U-3-10m-2x1 без заземления 3 розетки 10м ПВС 2x1мм2 10А Б0028358","category":"Удлинители и разветвители","price":950,"stock":2,"article":"Б0028358","image":""},
+  {"id":560,"name":"Удлинитель электрический ЭРА U-3e-5m-3x1 с заземлением 3 розетки 5м ПВС 3x1мм2 16А Б0028371","category":"Удлинители и разветвители","price":710,"stock":3,"article":"Б0028371","image":""},
+  {"id":561,"name":"Удлинитель электрический ЭРА U-5-3m-2x1 без заземления 5 розеток 3м ПВС 2x1мм2 10А Б0028364","category":"Удлинители и разветвители","price":470,"stock":3,"article":"Б0028364","image":""},
+  {"id":562,"name":"Удлинитель электрический ЭРА U-5-5m-2x1 без заземления 5 розеток 5м ПВС 2x1мм2 10А Б0028365","category":"Удлинители и разветвители","price":640,"stock":3,"article":"Б0028365","image":""},
+  {"id":563,"name":"Удлинитель электрический ЭРА U-5e-5m-3x1 с заземлением 5 розеток 5м ПВС 3x1мм2 16А Б0028377","category":"Удлинители и разветвители","price":880,"stock":2,"article":"Б0028377","image":""},
+  {"id":564,"name":"Удлинитель ЭРА GREEN LINE KAT-2х1,5-20m на катушке б/з 20м Б0065106","category":"Удлинители и разветвители","price":1580,"stock":1,"article":"Б0065106","image":""},
+  {"id":565,"name":"Удлинитель ЭРА U-3-1,5m Россия без зазeмления, 2х1мм2, 10А, ПВС, 3гн, 1,5м Б0028354","category":"Удлинители и разветвители","price":290,"stock":3,"article":"Б0028354","image":""},
+  {"id":566,"name":"Удлинитель ЭРА U-3-3m Россия без зазeмления, 2х1мм2, 10А, ПВС, 3гн, 3м Б0028355","category":"Удлинители и разветвители","price":390,"stock":3,"article":"Б0028355","image":""},
+  {"id":567,"name":"Удлинитель ЭРА U-3-5m Россия без зазeмления, 2х1мм2, 10А, ПВС, 3гн, 5м Б0028356","category":"Удлинители и разветвители","price":550,"stock":3,"article":"Б0028356","image":""},
+  {"id":568,"name":"Удлинитель ЭРА U-3-7m Россия без зазeмления, 2х1мм2, 10А, ПВС, 3гн, 7м Б0028357","category":"Удлинители и разветвители","price":720,"stock":2,"article":"Б0028357","image":""},
+  {"id":569,"name":"Удлинитель ЭРА U-3e-7m Россия c заземлением, 3х1мм2, 16А, ПВС, 3гн, 7м Б0028372","category":"Удлинители и разветвители","price":900,"stock":3,"article":"Б0028372","image":""},
+  {"id":570,"name":"Удлинитель ЭРА U-3es-3m Россия с заземлением, 3x1мм2, 16A, ПВС, с выкл, 3гн, 3м Б0028378","category":"Удлинители и разветвители","price":620,"stock":3,"article":"Б0028378","image":""},
+  {"id":571,"name":"Удлинитель ЭРА U-3es-5m Россия с заземлением, 3x1мм2, 16A, ПВС, с выкл, 3гн, 5м Б0028379","category":"Удлинители и разветвители","price":800,"stock":3,"article":"Б0028379","image":""},
+  {"id":572,"name":"Удлинитель ЭРА U-5es-3m Россия с заземлением, 3x1мм2, 16A, ПВС, с выкл, 5гн, 3м Б0028382","category":"Удлинители и разветвители","price":720,"stock":3,"article":"Б0028382","image":""},
+  {"id":573,"name":"Универсальная 2-проводная клемма REXANT серая 0,08-2,5/4 50 шт/уп 07-5252-4","category":"Клеммы и соединители","price":10,"stock":100,"article":"07-5252-4","image":""},
+  {"id":574,"name":"Универсальная 5-проводная клемма REXANT серая 0,08-2,5/4 40 шт/уп 07-5255-4","category":"Клеммы и соединители","price":30,"stock":100,"article":"07-5255-4","image":""},
+  {"id":575,"name":"Уровень STABILA тип Pocket Electric 18115","category":"Измерительный инструмент","price":1990,"stock":1,"article":"18115","image":""},
+  {"id":576,"name":"Уровень строит. ЗУБР ПРОФЕССИОНАЛ Компакт-М 65мм магнит. 34550","category":"Измерительный инструмент","price":330,"stock":2,"article":"34550","image":""},
+  {"id":577,"name":"Фотореле Smartbuy, 10А 2200Вт IP44 sbl-fr-601","category":"Датчики и автоматика","price":300,"stock":5,"article":"sbl-fr-601","image":""},
+  {"id":578,"name":"Шина нулев. IEK N \"ноль\" в комб. DIN-изол. \"Стойка\" син. YNN10-812-10DP-K07","category":"Электромонтажные изделия","price":230,"stock":10,"article":"YNN10-812-10DP-K07","image":""},
+  {"id":579,"name":"Шина нулев. IEK N \"ноль\" в комб. DIN-изол. \"Стойка\" син. YNN10-812-12DP-K07","category":"Электромонтажные изделия","price":320,"stock":10,"article":"YNN10-812-12DP-K07","image":""},
+  {"id":580,"name":"Шина нулев. IEK N \"ноль\" в комб. DIN-изол. \"Стойка\" син. YNN10-812-14DP-K07","category":"Электромонтажные изделия","price":290,"stock":10,"article":"YNN10-812-14DP-K07","image":""},
+  {"id":581,"name":"Шина нулев. IEK N \"ноль\" в комб. DIN-изол. \"Стойка\" син. YNN10-812-6DP-K07","category":"Электромонтажные изделия","price":170,"stock":10,"article":"YNN10-812-6DP-K07","image":""},
+  {"id":582,"name":"Шина нулев. IEK N \"ноль\" в комб. DIN-изол. \"Стойка\" син. YNN10-812-8DP-K07","category":"Электромонтажные изделия","price":180,"stock":10,"article":"YNN10-812-8DP-K07","image":""},
+  {"id":583,"name":"Шина нулев. IEK PE \"земля\" в комб. DIN-изол. \"Стойка\" жёлт. YNN10-812-10DP-K05","category":"Электромонтажные изделия","price":210,"stock":10,"article":"YNN10-812-10DP-K05","image":""},
+  {"id":584,"name":"Шина нулев. IEK PE \"земля\" в комб. DIN-изол. \"Стойка\" жёлт. YNN10-812-12DP-K05","category":"Электромонтажные изделия","price":275,"stock":10,"article":"YNN10-812-12DP-K05","image":""},
+  {"id":585,"name":"Шина нулев. IEK PE \"земля\" в комб. DIN-изол. \"Стойка\" жёлт. YNN10-812-14DP-K05","category":"Электромонтажные изделия","price":340,"stock":10,"article":"YNN10-812-14DP-K05","image":""},
+  {"id":586,"name":"Шина соединит. IEK PIN (штырь) 1Ф 63А (1м) 54 модул. YNS21-1-063","category":"Электромонтажные изделия","price":15,"stock":540,"article":"YNS21-1-063","image":""},
+  {"id":587,"name":"Шина соединит. IEK PIN (штырь) 2Ф 63А (1м) 27 модул. YNS21-2-063","category":"Электромонтажные изделия","price":80,"stock":135,"article":"YNS21-2-063","image":""},
+  {"id":588,"name":"Шина соединит. IEK PIN (штырь) 3Ф 63А (1м) 18 модул. YNS21-3-063","category":"Электромонтажные изделия","price":125,"stock":90,"article":"YNS21-3-063","image":""},
+  {"id":589,"name":"Шуруповерт аккум. NUMBER ONE CDI 20/2.6-IN-BR №1","category":"Электроинструмент","price":4290,"stock":5,"article":"CDI 20/2.6-IN-BR №1","image":""}
 ];
 
-let currentCategory = "Все";
-let query = "";
+let currentCategory="Все", query="";
+const categories=["Все",...new Set(products.map(p=>p.category))];
+const filtersEl=document.getElementById("filters"),gridEl=document.getElementById("grid"),searchEl=document.getElementById("search");
 
-const categories = ["Все", ...new Set(products.map(p => p.category))];
-const filtersEl = document.getElementById("filters");
-const gridEl = document.getElementById("grid");
-const searchEl = document.getElementById("search");
-
-function renderFilters() {
-  filtersEl.innerHTML = categories.map(cat =>
-    `<button class="${cat === currentCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
-  ).join("");
-  filtersEl.querySelectorAll("button").forEach(btn => {
-    btn.onclick = () => {
-      currentCategory = btn.dataset.cat;
-      renderFilters();
-      renderGrid();
-    };
-  });
+function renderFilters(){
+  filtersEl.innerHTML=categories.map(cat=>`<button class="${cat===currentCategory?"active":""}" data-cat="${cat}">${cat}</button>`).join("");
+  filtersEl.querySelectorAll("button").forEach(btn=>{btn.onclick=()=>{currentCategory=btn.dataset.cat;renderFilters();renderGrid();};});
 }
 
-function renderGrid() {
-  const filtered = products.filter(p =>
-    (currentCategory === "Все" || p.category === currentCategory) &&
-    p.name.toLowerCase().includes(query.toLowerCase())
-  );
-
-  if (filtered.length === 0) {
-    gridEl.innerHTML = `<p class="empty">Ничего не найдено. Попробуйте изменить запрос.</p>`;
-    return;
-  }
-
-  gridEl.innerHTML = filtered.map(p => `
+function renderGrid(){
+  const filtered=products.filter(p=>(currentCategory==="Все"||p.category===currentCategory)&&p.name.toLowerCase().includes(query.toLowerCase()));
+  if(!filtered.length){gridEl.innerHTML=`<p class="empty">Ничего не найдено.</p>`;return;}
+  gridEl.innerHTML=filtered.map(p=>`
     <div class="card">
-      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <img src="${p.image||"https://via.placeholder.com/400x300?text=220"}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=220'">
       <div class="card-body">
         <h3>${p.name}</h3>
         <div class="cat">${p.category}</div>
+        ${p.article?`<div class="art">Арт. ${p.article}</div>`:""}
         <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
-        <div class="stock ${p.stock === 0 ? "out" : "ok"}">
-          ${p.stock > 0 ? "В наличии: " + p.stock + " шт." : "Нет в наличии"}
-        </div>
+        <div class="stock ${p.stock===0?"out":"ok"}">${p.stock>0?"В наличии: "+p.stock+" шт.":"Нет в наличии"}</div>
       </div>
-    </div>
-  `).join("");
+    </div>`).join("");
 }
 
-searchEl.oninput = e => { query = e.target.value; renderGrid(); };
-
-renderFilters();
-renderGrid();
+searchEl.oninput=e=>{query=e.target.value;renderGrid();};
+renderFilters();renderGrid();
 </script>
 </body>
 </html>
