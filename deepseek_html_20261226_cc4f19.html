@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>220 Электротовары — всё для электрики в одном месте</title>
+<style>
+  :root {
+    --black: #141414;
+    --dark: #1e1e1e;
+    --yellow: #ffd400;
+    --yellow-dark: #e6b800;
+    --white: #ffffff;
+    --gray: #8a8a8a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f2f2f2;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+
+  /* ---------- ШАПКА ---------- */
+  .topbar {
+    background: var(--black);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-img {
+    height: 64px;
+    width: auto;
+    border-radius: 8px;
+  }
+
+  /* Логотип текстом, если картинки нет */
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .logo-text .num {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--yellow);
+    letter-spacing: -1px;
+  }
+  .logo-text .name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .slogan {
+    color: #d9d9d9;
+    font-size: 13px;
+    max-width: 260px;
+    text-align: right;
+  }
+
+  /* ---------- ПОИСК ---------- */
+  .search-wrap {
+    background: var(--yellow);
+    padding: 16px 20px;
+  }
+
+  .search-wrap input {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 13px 18px;
+    border: 2px solid var(--black);
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: #000; box-shadow: 0 0 0 3px rgba(0,0,0,.15); }
+
+  /* ---------- КАТЕГОРИИ ---------- */
+  .filters {
+    max-width: 1100px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filters button {
+    padding: 9px 18px;
+    border: 2px solid var(--black);
+    background: #fff;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .15s;
+  }
+
+  .filters button:hover { background: #fff8cc; }
+
+  .filters button.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--black);
+  }
+
+  /* ---------- СЕТКА ТОВАРОВ ---------- */
+  .grid {
+    max-width: 1100px;
+    margin: 22px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,.07);
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+    border-top: 4px solid var(--yellow);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.12);
+  }
+
+  .card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background: #ececec;
+  }
+
+  .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+
+  .card h3 { font-size: 15px; line-height: 1.3; margin-bottom: 6px; }
+
+  .card .cat { font-size: 12px; color: var(--gray); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .4px; }
+
+  .card .price { font-weight: 900; color: var(--black); font-size: 20px; margin-top: auto; }
+
+  .card .stock { font-size: 12px; margin-top: 5px; font-weight: 600; }
+  .stock.ok { color: #2e7d32; }
+  .stock.out { color: #c62828; }
+
+  .empty { grid-column: 1/-1; text-align: center; color: #888; padding: 50px 0; font-size: 16px; }
+
+  /* ---------- ПОДВАЛ / КОНТАКТЫ ---------- */
+  .footer-bar {
+    background: var(--black);
+    color: #fff;
+    margin-top: 30px;
+    padding: 24px 20px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-item { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .contact-item .icon { font-size: 20px; }
+
+  .phone {
+    color: var(--yellow);
+    font-weight: 900;
+    font-size: 20px;
+    text-decoration: none;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 14px;
+    background: #0b0b0b;
+    color: #777;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header class="topbar">
+  <div class="logo-block">
+    <!-- Если есть картинка логотипа — раскомментируйте строку ниже и удалите logo-text -->
+    <!-- <img src="logo.png" alt="220 Электротовары" class="logo-img"> -->
+
+    <div class="logo-text">
+      <span class="num">220⚡</span>
+      <span class="name">ЭЛЕКТРОТОВАРЫ</span>
+    </div>
+  </div>
+
+  <div class="slogan">Всё для электрики<br>в одном месте!</div>
+</header>
+
+<!-- ================= ПОИСК ================= -->
+<div class="search-wrap">
+  <input id="search" type="search" placeholder="Поиск: кабель, автомат, розетка, лампа...">
+</div>
+
+<!-- ================= КАТЕГОРИИ ================= -->
+<div class="filters" id="filters"></div>
+
+<!-- ================= ТОВАРЫ ================= -->
+<main class="grid" id="grid"></main>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<footer class="footer-bar">
+  <div class="footer-inner">
+    <div class="contact-item">
+      <span class="icon">📍</span>
+      <span>г. Нарткала, ул. Эркенова 20Б</span>
+    </div>
+    <div class="contact-item">
+      <span class="icon">📞</span>
+      <a class="phone" href="tel:+79280777299">+7 928 077-72-99</a>
+    </div>
+    <div class="contact-item">
+      <span class="icon">✅</span>
+      <span>Гарантия качества · Лучшие цены</span>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  «220 Электротовары» — надёжное решение для ваших проектов! · © 2025
+</div>
+
+<script>
+/* ============================================================
+   ТОВАРЫ — ЗАМЕНИТЕ НА СВОИ
+   image: "images/фото.jpg" или ссылка https://...
+   stock: остаток в шт. (0 = нет в наличии)
+   ============================================================ */
+const products = [
+  { id: 1,  name: "Кабель ВВГнг 3×2.5, 100 м",       category: "Кабели и провода",          price: 4500,  stock: 12, image: "https://picsum.photos/seed/el1/400/300" },
+  { id: 2,  name: "Провод ПВС 3×1.5, 50 м",           category: "Кабели и провода",          price: 1800,  stock: 30, image: "https://picsum.photos/seed/el2/400/300" },
+  { id: 3,  name: "Автоматический выключатель 16А",   category: "Автоматические выключатели", price: 450,   stock: 40, image: "https://picsum.photos/seed/el3/400/300" },
+  { id: 4,  name: "УЗО 40А 30мА",                     category: "Автоматические выключатели", price: 2200,  stock: 8,  image: "https://picsum.photos/seed/el4/400/300" },
+  { id: 5,  name: "Розетка двойная с заземлением",    category: "Розетки и выключатели",      price: 320,   stock: 85, image: "https://picsum.photos/seed/el5/400/300" },
+  { id: 6,  name: "Выключатель одноклавишный",        category: "Розетки и выключатели",      price: 210,   stock: 60, image: "https://picsum.photos/seed/el6/400/300" },
+  { id: 7,  name: "Лампа LED E27 9Вт",                category: "Лампочки и светильники",     price: 120,   stock: 200,image: "https://picsum.photos/seed/el7/400/300" },
+  { id: 8,  name: "Светильник LED 18Вт",              category: "Лампочки и светильники",     price: 850,   stock: 25, image: "https://picsum.photos/seed/el8/400/300" },
+  { id: 9,  name: "Монтажный пистолет для кабеля",    category: "Инструменты",                price: 3200,  stock: 5,  image: "https://picsum.photos/seed/el9/400/300" },
+  { id: 10, name: "Щит распределительный 12 модулей", category: "Щиты и аксессуары",          price: 1900,  stock: 15, image: "https://picsum.photos/seed/el10/400/300" }
+];
+
+let currentCategory = "Все";
+let query = "";
+
+const categories = ["Все", ...new Set(products.map(p => p.category))];
+const filtersEl = document.getElementById("filters");
+const gridEl = document.getElementById("grid");
+const searchEl = document.getElementById("search");
+
+function renderFilters() {
+  filtersEl.innerHTML = categories.map(cat =>
+    `<button class="${cat === currentCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+  ).join("");
+  filtersEl.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      currentCategory = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+    };
+  });
+}
+
+function renderGrid() {
+  const filtered = products.filter(p =>
+    (currentCategory === "Все" || p.category === currentCategory) &&
+    p.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (filtered.length === 0) {
+    gridEl.innerHTML = `<p class="empty">Ничего не найдено. Попробуйте изменить запрос.</p>`;
+    return;
+  }
+
+  gridEl.innerHTML = filtered.map(p => `
+    <div class="card">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="cat">${p.category}</div>
+        <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
+        <div class="stock ${p.stock === 0 ? "out" : "ok"}">
+          ${p.stock > 0 ? "В наличии: " + p.stock + " шт." : "Нет в наличии"}
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+searchEl.oninput = e => { query = e.target.value; renderGrid(); };
+
+renderFilters();
+renderGrid();
+</script>
+</body>
+</html>
